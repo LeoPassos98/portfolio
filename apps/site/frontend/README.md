@@ -23,11 +23,17 @@ Sem `VITE_OS_URL`, o site usa `https://os.leonardopassos.com`. A variável é p�
 
 A Home e o estudo de caso usam a identidade aprovada no Design Lab. Cores, temas, tipografia, dimensões e movimento estão centralizados em `src/styles/tokens.css`; componentes usam referências semânticas, sem cores literais. `src/styles/site.css` organiza a apresentação e `src/components/ui/PortfolioUI.tsx` reúne ações, cards e badges reutilizáveis. A paleta padrão do Tailwind fica desativada.
 
-O botão Claro/Escuro altera o tema imediatamente e salva a preferência em `localStorage` (`portfolio-theme`). Sem preferência salva, o site segue o tema inicial do sistema. Menu mobile, foco visível, skip link e navegação entre seções estão disponíveis nos dois temas.
+O botão Claro/Escuro altera o tema imediatamente e salva a preferência em `localStorage` (`portfolio-theme`). Sem preferência salva, o site segue o tema inicial do sistema. Foco visível, skip link e acesso ao contato estão disponíveis nos dois temas.
+
+Home e estudo de caso usam o mesmo `PublicHeader`, definido em `src/components/layout/PublicLayout.tsx`: marca à esquerda, contato central sem borda ou fundo de botão e tema à direita. No desktop, o contato combina ícone de chat e texto de 14 px; no mobile, mantém apenas o ícone com rótulo acessível. Cada página configura `headerContactHref` no `PublicLayout`: `#contato` na Home e `/#contato` no estudo de caso. O Header não mantém variantes de navegação nem menu mobile; os rodapés preservam suas diferenças.
 
 A página temporária `/design-lab` e seus arquivos foram removidos após a adoção da base visual. O histórico das decisões permanece em [Base visual e histórico do laboratório](../../../docs/design-lab.md).
 
+A Home usa um único logo em uma camada fixa no fundo, com GSAP/MorphSVG e ScrollTrigger e geometria compartilhada com o editor local. No Hero, o LP fica ampliado, centralizado e discreto atrás do texto; ao rolar até Projetos, encolhe e se desloca até a posição compacta no topo esquerdo. Faixas vazias nas quatro primeiras seções reservam seu encaixe: LP → símbolo → `</>` → LP. A partir de Projetos, a posição permanece fixa e a rolagem muda a forma e a opacidade. Movimento reduzido troca poses, posição e tamanho sem interpolação. A animação de fundo antiga continua removida.
+
 ## Validar e gerar o build
+
+Para explorar duração e reprodução das posições do logo, consulte o [editor local de movimento](../../../docs/setup.md#editor-local-de-movimento-do-logo). O experimento usa `npm run dev:motion` e não faz parte do build público.
 
 ```bash
 npm run lint
@@ -45,7 +51,7 @@ VITE_OS_URL=https://os.leonardopassos.com npm run build
 
 O pacote `portfolio-site-frontend` instala suas dependências e gera seu próprio `dist/`, sem workspace ou imports dos outros frontends. `wrangler.jsonc` mantém a identidade local `portfolio-site` e o fallback de SPA. O Router encaminha rotas desconhecidas para a Home; esse redirecionamento ocorre no navegador, sem configurar status HTTP 404 ou 3xx no serviço de assets.
 
-A marca do cabeçalho da Home usa o logo completo no desktop e apenas o símbolo abaixo de 48 rem, selecionado por `picture`: `src/assets/brand/logo_symbol.svg` no tema claro e `logo_symbol_all_white.svg` no escuro. No desktop usa `logo_name.svg` ou `logo_name_all_white.svg` conforme o tema; o estudo de caso mantém a marca colorida completa, e o rodapé usa a versão branca completa. Os símbolos preservam os cinco paths originais, sem o texto do nome. O favicon fica em `public/favicon.svg` e é referenciado por `/favicon.svg`.
+A marca do cabeçalho compartilhado usa o logo completo de 144 px no desktop e apenas o símbolo de 40 px abaixo de 48 rem, selecionado por `picture`: `src/assets/brand/logo_symbol.svg` no tema claro e `logo_symbol_all_white.svg` no escuro. No desktop usa `logo_name.svg` ou `logo_name_all_white.svg` conforme o tema. As mesmas regras valem para Home e estudo de caso, com altura de 72 px no desktop e aproximadamente 50 px no mobile. O rodapé da Home usa o símbolo branco com nome e identificação profissional; o rodapé do estudo de caso mantém a marca branca completa. Os símbolos preservam os cinco paths originais, sem o texto do nome. O favicon fica em `public/favicon.svg` e é referenciado por `/favicon.svg`.
 
 A publicação usa o Worker correspondente `portfolio-site`, com root `apps/site/frontend` e artefato `dist/`. No pacote, o comando de deploy é `npx wrangler deploy --config wrangler.jsonc`, exclusivamente após autorização. A manutenção não depende dos arquivos do frontend OS ou backend.
 

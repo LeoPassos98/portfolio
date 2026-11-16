@@ -21,7 +21,8 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Componentes UI          | Elementos reutilizáveis da interface                                              | 8 |
 | Componentes de feedback | Comunicação de estados, confirmações e proteção de alterações pendentes           | 8 |
 | Layouts                 | Estruturas compartilhadas de páginas                                              | 4 |
-| Área pública            | Portfólio profissional e apresentação pública dos projetos                        | 8 |
+| Área pública            | Portfólio profissional e apresentação pública dos projetos                        | 9 |
+| Experimentos locais do site | Editor independente para explorar as posições e o movimento do logo          | 3 |
 | Ambiente DEMO           | Geração pública de credenciais temporárias e continuação explícita para o login   | 3 |
 | Autenticação            | Sessão real, login, primeiro acesso, contrato HTTP, validação e proteção de rotas | 12 |
 | Dashboard               | Visões reais administrativa e individual, cache, períodos e métricas              | 7 |
@@ -31,7 +32,7 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Meu perfil              | Autoatendimento de dados pessoais e senha para qualquer usuário autenticado       | 5 |
 | Navegação entre aplicações | Links externos configuráveis entre portfólio e Sistema OS | 2 |
 
-Total: **107 arquivos relevantes**, contados uma vez por pacote e família.
+Total: **111 arquivos relevantes**, contados uma vez por pacote e família.
 
 ## Sumário
 
@@ -43,6 +44,7 @@ Total: **107 arquivos relevantes**, contados uma vez por pacote e família.
 - [Componentes de feedback](#componentes-de-feedback)
 - [Layouts](#layouts)
 - [Área pública](#área-pública)
+- [Experimentos locais do site](#experimentos-locais-do-site)
 - [Ambiente DEMO](#ambiente-demo)
 - [Autenticação](#autenticação)
 - [Dashboard](#dashboard)
@@ -164,7 +166,7 @@ Diretórios: `apps/site/frontend/src/components/layout/`, `apps/sistema-os/front
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/components/layout/PublicLayout.tsx` | Header da Home com marca, contato translúcido central e tema; abaixo de 48 rem usa apenas o símbolo, altura de 56 px e margens laterais de 16 px, com variantes colorida/branca via picture. Mantém logo completo no desktop e preserva navegação/menu no estudo de caso, tema persistente, skip link e rodapé. |
+| 1 | `apps/site/frontend/src/components/layout/PublicLayout.tsx` | Layout público com `PublicHeader` único para Home e estudo de caso: marca de 144 px, contato central com chat e texto de 14 px e controle de tema; altura de 72 px. Abaixo de 48 rem usa símbolo de 40 px e contato por ícone, altura aproximada de 50 px e margens laterais de 16 px. Cada página configura apenas `headerContactHref`; o Header não tem menu ou variante por rota. Preserva tema persistente, skip link e rodapés específicos. |
 | 2 | `apps/sistema-os/frontend/src/features/auth/components/AuthLayout.tsx` | Centraliza autenticação e bootstrap, com marca apontando ao portfólio externo; permite ampliar apenas o login no desktop para acomodar o painel DEMO ao lado do formulário. |
 | 3 | `apps/sistema-os/frontend/src/components/layout/AppLayout.tsx` | Estrutura as telas internas com header, sidebar recolhível persistida e navegação filtrada pelo perfil da sessão. A identidade autenticada abre o mesmo menu de usuário no desktop e no mobile, com `Meu perfil`, separador e `Sair`, suporte a foco, teclado, Escape e clique externo. |
 | 4 | `apps/sistema-os/frontend/src/components/layout/AppBrand.tsx` | Marca OS com destinos internos via Router ou externos via href, conforme o contexto. |
@@ -175,18 +177,33 @@ Diretórios: `apps/site/frontend/src/components/layout/`, `apps/sistema-os/front
 
 Reúne o portfólio profissional público, separado das rotas de autenticação e da aplicação autenticada.
 
-Diretórios: `apps/site/frontend/src/features/public/pages/`, `apps/site/frontend/src/features/public/components/`
+Diretórios: `apps/site/frontend/src/features/public/pages/`, `apps/site/frontend/src/features/public/components/`, `apps/site/frontend/src/features/public/lib/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/features/public/pages/HomePage.tsx` | Home com seções de altura mínima de tela, fundo animado e projeto destacado com captura real. “Como construo” usa quatro modais sequenciais com atividades e diagramas responsivos, seguidos de exemplo prático e resultado. Os modais aproveitam a largura de conteúdo no desktop e antecipam os diagramas no celular. O primeiro apenas avança, os intermediários combinam retorno por seta e avanço, e o último apenas retorna. “Sistema OS” nos exemplos é um link ao estudo de caso, com destaque em hover ou foco pelo teclado. |
+| 1 | `apps/site/frontend/src/features/public/pages/HomePage.tsx` | Home com um único logo fixo no fundo, faixas de encaixe em Hero, Projetos, Como construo e Sobre mim, sequência LP → símbolo → </> → LP e projeto destacado com captura real. “Como construo” usa quatro modais sequenciais com atividades e diagramas responsivos, seguidos de exemplo prático e resultado. Os modais aproveitam a largura de conteúdo no desktop e antecipam os diagramas no celular. O primeiro apenas avança, os intermediários combinam retorno por seta e avanço, e o último apenas retorna. “Sistema OS” nos exemplos é um link ao estudo de caso, com destaque em hover ou foco pelo teclado. |
 | 2 | `apps/site/frontend/src/features/public/pages/ServiceOrderProjectPage.tsx` | Estudo de caso autoral com contexto simulado, quatro desafios aprovados no Notion, fundamentação de sessões/autorização e isolamento DEMO apoiada no código, capacidades ligadas a usos práticos e limites da validação; mantém referências técnicas, seis capturas ampliáveis e CTAs configuráveis para o login DEMO. |
-| 3 | `apps/site/frontend/src/features/public/components/HomeScrollBackground.tsx` | Exibe a geometria local do logo sem script original e interpola as amostras capturadas conforme a rolagem total, de LP até </>; respeita movimento reduzido e remove listeners, observer e frame pendente ao desmontar. |
+| 3 | `apps/site/frontend/src/features/public/components/HomeScrollLogo.tsx` | Renderiza o único SVG em camada fixa da Home: ampliado no fundo do Hero, encolhe e se desloca até o encaixe compacto em Projetos. Exporta os marcadores vazios, alinha o início dos conteúdos seguintes à referência de Projetos, sincroniza poses e opacidade à rolagem e controla o encaixe suave com raio de 20% da altura da tela. Respeita movimento reduzido e modais abertos e reverte seus recursos ao desmontar. |
 | 4 | `apps/site/frontend/src/features/public/components/RequirementsDiscoveryDetails.tsx` | Conteúdo detalhado de Levantamento preservado fora da Home: pedido simulado, cinco perguntas expansíveis e sete necessidades em checklist. Recebe callback para continuar à Análise. |
 | 5 | `apps/site/frontend/src/features/public/components/RequirementsAnalysisDetails.tsx` | Conteúdo detalhado de Análise preservado fora da Home: exemplo guiado de controle de acesso, outras seis necessidades, regras, limites e referências oficiais; recebe callback para continuar à Especificação. |
 | 6 | `apps/site/frontend/src/features/public/components/RequirementsSpecificationDetails.tsx` | Conteúdo detalhado de Especificação preservado fora da Home: exemplo de controle de acesso, requisitos RF/RNF, critérios de aceitação e condições de qualidade/integridade; recebe callback para continuar à Validação. |
 | 7 | `apps/site/frontend/src/features/public/components/RequirementsIcon.tsx` | Ícones SVG decorativos usados nos quatro resumos de “Como construo” e nos conteúdos detalhados preservados: conversa, pergunta, prancheta, proteção, documento e marcação; seguem o traço fino e arredondado do Levantamento. |
 | 8 | `apps/site/frontend/src/features/public/components/ProcessDiagram.tsx` | Diagramas sem navegação para os quatro modais: pedido até escopo, responsabilidades técnicas, implementação com revisão humana e ciclo de validação. Usa listas ordenadas, legendas textuais e ícones/conexões SVG decorativos, com tokens e composição responsiva nos dois temas. |
+| 9 | `apps/site/frontend/src/features/public/lib/logoMotion.ts` | Motor compartilhado entre Home e editor: carrega os três SVGs locais, centraliza as áreas de desenho, isola IDs de gradientes e acrescenta transições das cinco peças e de suas cores à timeline. |
+
+---
+
+## Experimentos locais do site
+
+Interface de desenvolvimento servida pelo Vite, sem rota ou importação de sua interface no portfólio publicado. Compartilha o motor e os SVGs com a Home; os assets não entram na contagem de arquivos autorais relevantes.
+
+Diretório: `apps/site/frontend/experiments/logo-motion/`
+
+| Nº | Caminho completo | Responsabilidade |
+| ---: | --- | --- |
+| 1 | `apps/site/frontend/experiments/logo-motion/index.html` | Interface local com prévia SVG, transporte, linha do tempo, ajustes e seleção das três posições. |
+| 2 | `apps/site/frontend/experiments/logo-motion/editor.ts` | Controla a timeline GSAP/MorphSVG, reprodução nos dois sentidos, scrub, ajustes persistidos, exportação JSON e limpeza dos recursos do editor. |
+| 3 | `apps/site/frontend/experiments/logo-motion/editor.css` | Composição responsiva da ferramenta isolada, usando os tokens do portfólio; inclui superfícies de prévia clara/escura e foco por teclado. |
 
 ---
 

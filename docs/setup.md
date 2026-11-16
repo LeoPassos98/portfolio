@@ -13,6 +13,7 @@ Destina-se a pessoas e agentes que precisam executar o projeto localmente ou man
   - [Deploy do frontend](#deploy-do-frontend)
   - [Aplicações frontend independentes](#aplicações-frontend-independentes)
   - [Base visual do site](#base-visual-do-site)
+  - [Editor local de movimento do logo](#editor-local-de-movimento-do-logo)
   - [Backend e publicação independente](#backend-e-publicação-independente)
   - [Banco, Prisma e migrations](#banco-prisma-e-migrations)
   - [Migrations de produção](#migrations-de-produção)
@@ -211,6 +212,48 @@ O `/login` é a entrada única, com geração via `POST /demo/access`, exibiçã
 A identidade aprovada está em `apps/site/frontend/src/styles/tokens.css`, importada por `src/index.css`. Os tokens semânticos `--site-*` usam escopo `.portfolio-theme` e variante `data-theme="dark"`; componentes consomem referências em vez de cores literais. `src/styles/site.css` e `src/components/ui/PortfolioUI.tsx` aplicam essa base à Home e ao estudo de caso. A paleta padrão do Tailwind fica desativada. Não há instalação adicional.
 
 A preferência de tema usa somente `localStorage` (`portfolio-theme`); o valor inicial segue o sistema quando não há escolha salva. Sem API ou banco. A página temporária Design Lab, sua rota e seus aliases foram removidos após a adoção da base. O endereço `/design-lab` segue o fallback da Home em desenvolvimento e produção. Consulte [base visual e histórico](design-lab.md).
+
+### Editor local de movimento do logo
+
+O experimento em `apps/site/frontend/experiments/logo-motion/` permite ajustar a transformação LP → símbolo → `</>`. O editor e a Home compartilham `src/features/public/lib/logoMotion.ts` e os três SVGs em `src/assets/brand/motion/`. GSAP/MorphSVG interpola as cinco peças e seus gradientes; ScrollTrigger controla a animação pública pela rolagem. A interface do editor não depende de React, API ou banco.
+
+A dependência GSAP pertence somente ao pacote do site (`npm --prefix apps/site/frontend install gsap`); a instalação normal por `npm ci` já usa a versão registrada no lockfile. Ela reúne a transformação dos contornos, a sincronização com a rolagem e o encaixe suave sem adicionar dependências ao Sistema OS.
+
+A partir da raiz do repositório:
+
+```bash
+npm --prefix apps/site/frontend run dev:motion
+```
+
+Abra `http://127.0.0.1:5176/experiments/logo-motion/`. O comando inicia Vite somente em loopback, com porta fixa. O editor é uma entrada HTML independente, fora de `src/` e `public/`: não há rota, link ou importação de sua interface na aplicação pública. O build principal inclui os SVGs e o motor usados pela Home, sem incluir a interface experimental.
+
+| Posição | Arquivo fornecido | Cópia compartilhada |
+| --- | --- | --- |
+| LP | `logo_rotate.svg` | `src/assets/brand/motion/lp.svg` |
+| Símbolo intermediário | `logo.svg` | `src/assets/brand/motion/symbol.svg` |
+| Código | `logo_barra.svg` | `src/assets/brand/motion/code.svg` |
+
+As cópias mantêm paths, preenchimentos e gradientes; os scripts e metadados do Inkscape foram removidos. Os originais não são alterados. Para atualizar uma posição, preserve os identificadores das cinco peças e dos gradientes. O motor centraliza as áreas de desenho sem redimensionar cada posição individualmente e atribui IDs próprios a cada instância para não misturar seus gradientes.
+
+Na Home, `HomeScrollLogo.tsx` renderiza um único SVG em uma camada fixa, no fundo e abaixo dos conteúdos. No Hero, o logo fica ampliado e centralizado na área disponível da seção, respeitando a largura máxima do conteúdo. Durante a rolagem até Projetos, diminui e se desloca suavemente até a posição compacta no topo esquerdo, que permanece a mesma nas seções seguintes. `HomeLogoSlot` reserva uma faixa vazia em cada uma das quatro primeiras seções; nenhum SVG é renderizado nesses marcadores.
+
+O início do conteúdo de Como construo, Sobre mim e Contato acompanha a altura do título de Projetos em relação à própria seção. As medidas alimentam `--home-following-content-inset` e `--home-section-content-start`, preservando a composição de Projetos. O cálculo ocorre antes da medição dos encaixes e é atualizado com o layout e as dimensões do cabeçalho e do card de Projetos.
+
+A partir de Projetos, a opacidade varia de 100% no encaixe a 10% no meio do caminho entre seções. No Hero, `--home-hero-logo-opacity` reduz o destaque do fundo ampliado para preservar a leitura, sem baixar do mínimo de 10% durante o deslocamento. A curva se distribui por todo o intervalo, suavizando a mudança de direção nos extremos; uma transição de CSS também amortece saltos de rolagem. Com preferência por movimento reduzido, posição, tamanho e pose mudam diretamente, sem interpolação. O desaparecimento final junto a Contato e rodapé permanece gradual, até 0%.
+
+O encaixe da Home usa o `snap` do ScrollTrigger com raio de atração de 20% da altura da tela (`SNAP_VIEWPORT_RATIO = 0.2`, em `HomeScrollLogo.tsx`). A medida define a distância máxima até o ponto de encaixe, não um aumento percentual sobre a força anterior do navegador. Após uma pausa de 100 ms na rolagem, o alinhamento próximo é completado em 280 ms, sem projetar inércia nem obrigar uma parada em cada seção. Fora desse raio, a posição permanece livre. Os destinos incluem as seções e o fim da página, respeitando o deslocamento do header e o limite real de rolagem.
+
+Todos os destinos, incluindo Sobre mim, usam a mesma regra. As posições são lidas novamente no momento do encaixe, a partir da rolagem real, e convertidas para o intervalo atual do ScrollTrigger. Isso evita depender de posições armazenadas antes de mudanças no alinhamento ou no tamanho do conteúdo.
+
+O atributo `data-scroll-magnet` desativa o `scroll-snap-type: y proximity` enquanto o controle GSAP está ativo, evitando dois mecanismos simultâneos. O CSS permanece como alternativa ao controle por JavaScript. O encaixe fica desativado com preferência por movimento reduzido; com um modal aberto, nenhum novo encaixe é iniciado e um ajuste em curso é cancelado.
+
+A timeline é percorrida de acordo com a distância real entre os pontos de encaixe: LP no Hero, símbolo em Projetos, `</>` em Como construo e LP em Sobre mim. O retorno de código para LP passa pelo símbolo intermediário. As medidas são recalculadas em mudanças de tamanho/conteúdo. Com movimento reduzido, a pose mais próxima é selecionada sem interpolação. Ao chegar ao encerramento com Contato e rodapé, o logo desaparece gradualmente. O fundo grande e o véu da animação anterior continuam removidos.
+
+`--home-section-logo-width` e `--home-section-logo-height`, em `src/styles/site.css`, controlam o tamanho compacto do logo e das faixas de encaixe. A escala e o deslocamento do fundo no Hero são calculados a partir das medidas reais da seção e recalculados quando o layout muda. A transformação das peças usa interpolação direta e ritmo linear associados à rolagem; a mudança de tamanho e posição suaviza a saída e a chegada. As preferências de reprodução do editor não são aplicadas automaticamente ao site.
+
+No editor, a linha do tempo permite avançar, retroceder, reproduzir, pausar e selecionar os três estados exatos. Duração, velocidade da prévia, ritmo, interpolação direta/rotacional e fundo claro/escuro ficam salvos em `localStorage` sob `portfolio-logo-motion-editor-v1`, separado da preferência do portfólio. A reprodução começa somente por ação do usuário e pausa quando a aba fica oculta.
+
+“Exportar ajustes” baixa `logo-motion-settings.json` com as opções e posições de referência. Não exporta um SVG animado nem publica a animação. A geometria continua sendo editada nos SVGs compartilhados.
 
 ### Backend e publicação independente
 

@@ -448,6 +448,35 @@ Confirmados limite horizontal do fundo, movimento por rolagem e preferência de 
 
 A validação técnica não representa aprovação visual do usuário. Limitações: Chrome com viewports emulados; sem validação em Safari, Firefox ou dispositivo físico. As capturas anteriores registram os estados intermediários descritos acima; a evidência final corresponde ao conteúdo e à composição revisados em 30/10/2026.
 
+### Logo fixo sincronizado com a Home
+
+Fechamento local em 16/11/2026, a partir de `62cb628`, para commit e push solicitados. A Home usa um único SVG: LP ampliado no fundo do Hero, reduzido e deslocado até o encaixe de Projetos, seguido por símbolo → `</>` → LP. O Header é compartilhado com o estudo de caso; Sobre mim, Contato, rodapé e paleta escura incluem os refinamentos solicitados.
+
+`npm run lint`, `npm run build` e `git diff --check` aprovados. O preview do build de produção foi conferido com Chrome/CDP em loopback, em 1440 × 900 e 390 × 844, nos temas claro e escuro: **110 verificações aprovadas**.
+
+| Fluxo | Comportamento conferido |
+| --- | --- |
+| Header e temas | Alturas de 72 px e aproximadamente 50 px; logos de 144/40 px; chat com texto de 14 px no desktop e ícone no mobile; troca de tema; destino de contato próprio de cada página. |
+| Logo e composição | Um SVG com cinco paths, mudança de tamanho e pose entre Hero/Projetos, alinhamento relativo dos conteúdos seguintes, ausência de overflow horizontal e opacidade mínima de 10% entre seções. |
+| Encaixe | Aproximações por cima e por baixo, incluindo Sobre mim; faixa de 20% da altura da tela; rolagem livre fora do raio; desativação com movimento reduzido e com modal aberto. A conferência aguarda a conclusão do movimento, sem tratar os tempos configurados como prazo exato de execução do navegador. |
+| Como construo | Quatro modais nos dois temas e tamanhos, sequência de avanço/retorno, link ao estudo de caso, foco dentro do diálogo, fechamento por Escape e ausência de overflow horizontal interno. |
+| Contato e estudo de caso | Cópia real do e-mail para a área de transferência, aviso flutuante sem alterar a altura da página, navegação do Header entre páginas e carregamento das seis capturas reais. |
+| Isolamento | Rota desconhecida retorna à Home; nenhum erro JavaScript, asset com falha, chamada externa ou requisição à API durante os fluxos. Sistema OS e backend não foram alterados nem testados. |
+
+O build identificou e permitiu corrigir referências DOM potencialmente nulas em callbacks e uma importação de tipo sem uso. A conferência do diálogo também revelou um retorno sem tween ativo no cancelamento do encaixe; a chamada de `kill()` agora depende da existência da animação. O deslocamento de Contato herda a referência do Header, apesar de seu tema próprio.
+
+Evidências temporárias em `/tmp/portfolio-prepush-20261116/`: `check.mjs`, `browser.mjs`, `report.json` e capturas `{desktop,mobile}-{light,dark}-{hero,projects,process,about,contact,case,modal-1,modal-2,modal-3,modal-4}.png`. Capturas representativas foram revisadas visualmente. Limitações: viewport mobile emulado em Chrome, sem Safari, Firefox ou dispositivo físico; os artefatos em `/tmp` não são versionados. A validação técnica não substitui a aprovação visual do responsável.
+
+A verificação dos serviços externos não conseguiu autenticação: Wrangler sem sessão e Northflank com HTTP 401. Os caminhos locais continuam separados e nenhum arquivo do Sistema OS mudou. Os filtros/gatilhos externos precisam de confirmação do responsável antes do push; não houve deploy manual nesta validação.
+
+### Editor experimental local de movimento do logo
+
+O editor independente em `apps/site/frontend/experiments/logo-motion/` compartilha motor e SVGs com a Home, mas sua interface continua fora do build público. A inspeção inicial de 09/11/2026 foi complementada pelo fechamento em 16/11/2026, com Vite em loopback por `npm run dev:motion`.
+
+**10 verificações aprovadas** com Chrome/CDP: inicialização com cinco paths, três poses distintas, reprodução/pausa, reversão, restauração de duração/velocidade/fundo após recarga, exportação real de JSON com três poses, mobile sem overflow, restauração do padrão, ausência de exceções e de assets com falha. O favicon ausente foi corrigido. A checagem de tipos da entrada independente também passou com `npx tsc --ignoreConfig --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM,DOM.Iterable --types vite/client --skipLibCheck experiments/logo-motion/editor.ts`, executado no pacote do site.
+
+Evidências temporárias no mesmo diretório do fechamento da Home: `editor-check.mjs`, `editor-report.json`, `editor-pose-{0,1,2}.png`, `editor-mobile-light.png` e `downloads/logo-motion-settings.json`. A cobertura não inclui uma auditoria completa de teclado do editor nem todas as combinações de ritmo/interpolação; a prévia mantém finalidade local. O uso e os limites estão em [Editor local de movimento do logo](setup.md#editor-local-de-movimento-do-logo).
+
 ### Como construo — quatro modais do processo de trabalho
 
 Refinamento visual de 05/11/2026, consolidado e validado em 06/11/2026 para commit e push autorizados, após o commit `30236c6`. Escopo: `HomePage.tsx`, `ProcessDiagram.tsx` e estilos de “Como construo” em `apps/site/frontend/`. Os textos, resultados, links e navegação foram preservados, com ajuste pontual no exemplo 02: tecnologias ficam no diagrama e o exemplo explica a separação de responsabilidades e seus benefícios. O limite horizontal passou de 808 para 1.180 px, usando a largura de conteúdo existente. No desktop amplo, exemplos usam colunas e o rodapé reúne resultado e navegação; no celular, o diagrama aparece após a introdução, antes das atividades, inclusive na ordem do documento.

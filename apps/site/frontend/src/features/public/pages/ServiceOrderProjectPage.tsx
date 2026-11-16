@@ -490,7 +490,7 @@ function ServiceOrderProjectPage() {
   }, []);
 
   return (
-    <PublicLayout>
+    <PublicLayout headerContactHref="/#contato">
       <article className="w-full">
         <ProjectHero />
         <ProjectOverview />

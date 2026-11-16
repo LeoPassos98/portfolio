@@ -9,7 +9,7 @@ import {
 } from "../../../components/ui/PortfolioUI";
 import { PublicLayout } from "../../../components/layout/PublicLayout";
 import { osLoginUrl } from "../../../shared/lib/osLinks";
-import { HomeScrollBackground } from "../components/HomeScrollBackground";
+import { HomeLogoSlot, HomeScrollLogo } from "../components/HomeScrollLogo";
 import { ProcessDiagram } from "../components/ProcessDiagram";
 import { RequirementsIcon } from "../components/RequirementsIcon";
 import type { RequirementsIconKind } from "../components/RequirementsIcon";
@@ -17,7 +17,8 @@ import dashboardScreenshot from "../../../assets/projects/sistema-os/dashboard-d
 
 function HeroSection() {
   return (
-    <section className="site-hero home-hero" aria-labelledby="home-hero-title">
+    <section className="site-hero home-hero home-logo-section" aria-labelledby="home-hero-title">
+      <HomeLogoSlot pose="lp" />
       <div className="site-container home-hero-content">
         <p className="home-hero-identity site-eyebrow">
           LEONARDO PASSOS · DESENVOLVEDOR DE SOFTWARE
@@ -67,9 +68,10 @@ function ProjectsSection() {
     <section
       id="projetos"
       aria-labelledby="projetos-title"
-      className="home-projects border-y border-border"
+      className="home-projects home-logo-section border-y border-border"
     >
-      <div className="site-container home-projects-content">
+      <HomeLogoSlot pose="symbol" />
+      <div className="site-container home-projects-content home-section-body">
         <div className="home-projects-showcase">
           <div className="home-projects-heading">
             <p className="text-primary text-sm font-semibold site-eyebrow uppercase">
@@ -520,9 +522,10 @@ function WorkingPrinciplesSection() {
   return (
     <section
       aria-labelledby="working-principles-title"
-      className="bg-surface px-4 py-16 sm:px-6 sm:py-20"
+      className="home-logo-section bg-surface px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto site-container">
+      <HomeLogoSlot pose="code" />
+      <div className="mx-auto site-container home-section-body">
         <div className="max-w-2xl">
           <p className="text-primary text-sm font-semibold site-eyebrow uppercase">
             Como construo
@@ -772,28 +775,40 @@ function AboutSection() {
     <section
       id="sobre"
       aria-labelledby="sobre-title"
-      className="border-y border-border px-4 py-16 sm:px-6 sm:py-20"
+      className="home-logo-section border-y border-border px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto grid site-container gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+      <HomeLogoSlot pose="lp" />
+      <div className="home-section-body mx-auto grid site-container gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
           <p className="text-primary text-sm font-semibold site-eyebrow uppercase">
-            Sobre
+            Sobre mim
           </p>
           <h2 id="sobre-title" className="text-heading mt-4">
-            Do detalhe técnico à visão do produto.
+            Curiosidade, tecnologia e soluções práticas.
           </h2>
         </div>
         <div className="text-foreground space-y-5 text-lg leading-8">
           <p>
-            Sou Leonardo Passos, desenvolvedor de software. Desenvolvo aplicações
-            web de ponta a ponta, conectando interface, regras de negócio, APIs
-            e dados.
+            Sou Leonardo Passos, desenvolvedor de software. Minha trajetória
+            envolve diferentes experiências com programação, desenvolvimento de
+            aplicações e automação, explorando tecnologias para transformar ideias
+            em soluções funcionais.
           </p>
           <p>
-            No Sistema de Gestão de Ordens de Serviço, trabalhei nos fluxos de
-            clientes, equipe e ordens, além de autenticação, histórico e
-            validações. Apresento o projeto junto das decisões que orientaram
-            essas entregas.
+            Ao longo desse caminho, trabalhei com diferentes desafios, desde a
+            integração entre software e hardware até o desenvolvimento de sistemas
+            e aplicações. Essas experiências contribuíram para ampliar minha visão
+            sobre tecnologia e sobre as diferentes formas de resolver problemas.
+          </p>
+          <p>
+            Tenho interesse em compreender não apenas como uma solução funciona,
+            mas também as decisões que a tornam útil, segura e sustentável ao
+            longo do tempo.
+          </p>
+          <p>
+            Hoje, sigo desenvolvendo minhas competências e construindo soluções
+            com atenção à arquitetura, à experiência do usuário e à qualidade
+            técnica.
           </p>
         </div>
       </div>
@@ -801,84 +816,207 @@ function AboutSection() {
   );
 }
 
+type ContactIconKind = "email" | "whatsapp" | "linkedin" | "github" | "copy";
+
+function ContactIcon({ kind }: { kind: ContactIconKind }) {
+  return (
+    <svg
+      className="home-contact-icon"
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {kind === "email" && (
+        <>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="m3 7 9 6 9-6" />
+        </>
+      )}
+      {kind === "copy" && (
+        <>
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+        </>
+      )}
+      {kind === "whatsapp" && (
+        <>
+          <path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z" />
+          <path d="m8 7 2 3-1.2 1.2a8 8 0 0 0 4 4L14 14l3 2c-1 3-4 2-7-1s-4-6-2-8Z" />
+        </>
+      )}
+      {kind === "linkedin" && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M7 10v7M7 7h.01M11 17v-7m0 3a3 3 0 0 1 6 0v4" />
+        </>
+      )}
+      {kind === "github" && (
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.3-.4 6.7-1.6 6.7-7.3A5.7 5.7 0 0 0 20 4.3 5.3 5.3 0 0 0 19.9.5S18.6.1 16 2a13.4 13.4 0 0 0-7 0C6.4.1 5.1.5 5.1.5A5.3 5.3 0 0 0 5 4.3a5.7 5.7 0 0 0-1.7 4c0 5.6 3.4 6.8 6.7 7.2a3.4 3.4 0 0 0-1 2.6V22" />
+      )}
+    </svg>
+  );
+}
+
 function ContactSection() {
+  const emailAddress = "contato@leonardopassos.com";
+  const [emailFeedback, setEmailFeedback] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  useEffect(() => {
+    if (emailFeedback?.type !== "success") return;
+
+    const timeout = window.setTimeout(() => setEmailFeedback(null), 4000);
+    return () => window.clearTimeout(timeout);
+  }, [emailFeedback]);
+
+  async function copyEmail() {
+    setEmailFeedback(null);
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setEmailFeedback({
+        type: "success",
+        message: "E-mail copiado para a área de transferência!",
+      });
+    } catch {
+      setEmailFeedback({
+        type: "error",
+        message: `Não foi possível copiar automaticamente. Copie este endereço: ${emailAddress}`,
+      });
+    }
+  }
+
   const contacts = [
     {
       label: "E-mail",
-      value: "contato@leonardopassos.com",
-      href: "mailto:contato@leonardopassos.com",
-      action: "Enviar e-mail",
-      external: false,
-    },
-    {
-      label: "LinkedIn",
-      value: "in/devLeonardoPassos",
-      href: "https://www.linkedin.com/in/devLeonardoPassos",
-      action: "Abrir perfil",
-      external: true,
+      icon: "email",
+      value: emailAddress,
+      action: "Copiar e-mail",
     },
     {
       label: "WhatsApp",
+      icon: "whatsapp",
       value: "+55 31 99591-7334",
       href: "https://wa.me/5531995917334",
       action: "Conversar no WhatsApp",
-      external: true,
     },
-  ];
+  ] as const;
+  const profiles = [
+    {
+      label: "LinkedIn",
+      icon: "linkedin",
+      href: "https://www.linkedin.com/in/devLeonardoPassos",
+    },
+    {
+      label: "GitHub",
+      icon: "github",
+      href: "https://github.com/LeoPassos98",
+    },
+  ] as const;
 
   return (
     <section
       id="contato"
       aria-labelledby="contato-title"
       data-theme="dark"
-      className="portfolio-theme bg-background px-4 py-20 text-foreground sm:px-6 sm:py-24"
+      className="home-contact portfolio-theme bg-background text-foreground"
     >
-      <div className="mx-auto site-container">
-        <div className="max-w-2xl">
+      <div className="site-container home-contact-content">
+        <div>
           <p className="text-sm font-semibold site-eyebrow text-primary uppercase">
             Contato
           </p>
           <h2 id="contato-title" className="mt-4">
-            Quer conversar sobre produto, engenharia ou uma oportunidade?
+            Vamos conversar?
           </h2>
-          <p className="mt-5 text-lg leading-8 text-foreground">
-            Escolha o canal mais conveniente para conversar sobre projetos,
-            produto ou oportunidades profissionais.
+          <p className="mt-3 text-base leading-7 text-foreground">
+            Para falar sobre um projeto ou uma oportunidade, escolha o canal que
+            preferir.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {contacts.map((contact) => (
-            <a
-              key={contact.label}
-              href={contact.href}
-              target={contact.external ? "_blank" : undefined}
-              rel={contact.external ? "noreferrer" : undefined}
-              className="rounded-xl border border-border bg-surface p-5 transition-colors hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              <p className="text-sm font-semibold text-foreground">
-                {contact.label}
-              </p>
-              <p className="mt-2 text-sm text-neutral">{contact.value}</p>
-              <p className="mt-5 text-xs font-medium text-primary">
-                {contact.action}
-                {contact.external && <span aria-hidden="true"> ↗</span>}
-              </p>
-            </a>
-          ))}
-
-          <a
-            href="https://github.com/LeoPassos98"
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-xl border border-border bg-surface p-5 transition-colors hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        <div>
+          <p id="home-contact-direct-title" className="home-contact-label">
+            Contato direto
+          </p>
+          <div
+            className="home-contact-direct"
+            role="group"
+            aria-labelledby="home-contact-direct-title"
           >
-            <p className="text-sm font-semibold text-foreground">GitHub</p>
-            <p className="mt-2 text-sm text-neutral">@LeoPassos98</p>
-            <p className="mt-5 text-xs font-medium text-primary">
-              Abrir perfil <span aria-hidden="true">↗</span>
-            </p>
-          </a>
+            {contacts.map((contact) => {
+              const content = (
+                <>
+                  <ContactIcon kind={contact.icon} />
+                  <strong className="home-contact-title">{contact.label}</strong>
+                  <span className="home-contact-value">{contact.value}</span>
+                  <span className="home-contact-action">
+                    {contact.action}
+                    {contact.icon === "email" ? <ContactIcon kind="copy" /> : <ArrowIcon />}
+                  </span>
+                </>
+              );
+
+              return contact.icon === "email" ? (
+                <div key={contact.label} className="home-contact-email">
+                  <button
+                    type="button"
+                    className="home-contact-card"
+                    onClick={copyEmail}
+                  >
+                    {content}
+                  </button>
+                  <p
+                    className="home-contact-feedback"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    data-state={emailFeedback?.type}
+                  >
+                    {emailFeedback?.message}
+                  </p>
+                </div>
+              ) : (
+                <a
+                  key={contact.label}
+                  href={contact.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="home-contact-card"
+                >
+                  {content}
+                </a>
+              );
+            })}
+          </div>
+          <div className="home-contact-profiles">
+            <p className="home-contact-label">Perfis profissionais</p>
+            <ul>
+              {profiles.map((profile) => (
+                <li key={profile.label}>
+                  <a
+                    href={profile.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="home-contact-profile"
+                  >
+                    <ContactIcon kind={profile.icon} />
+                    <span>
+                      <strong>{profile.label}</strong>
+                      <span>Abrir perfil</span>
+                    </span>
+                    <ArrowIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -897,9 +1035,9 @@ function HomePage() {
   }, []);
 
   return (
-    <PublicLayout>
+    <PublicLayout headerContactHref="#contato">
       <div className="home-page w-full">
-        <HomeScrollBackground />
+        <HomeScrollLogo />
         <HeroSection />
         <ProjectsSection />
         <WorkingPrinciplesSection />
