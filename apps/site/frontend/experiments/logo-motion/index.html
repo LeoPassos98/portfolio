@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Editor de movimento · Leonardo Passos</title>
+  </head>
+  <body class="portfolio-theme" data-theme="dark">
+    <main class="motion-editor">
+      <header class="editor-header">
+        <div>
+          <p class="eyebrow">LEONARDO PASSOS · EXPERIMENTO LOCAL</p>
+          <h1>Estúdio de movimento</h1>
+          <p class="intro">Explore a transformação do LP em código, no seu ritmo.</p>
+        </div>
+        <span class="engine-label">GSAP <span aria-hidden="true">·</span> MorphSVG</span>
+      </header>
+
+      <div class="workspace">
+        <section class="preview-panel" aria-labelledby="preview-heading">
+          <div class="panel-heading">
+            <h2 id="preview-heading">Prévia</h2>
+            <label class="background-control">
+              <span class="sr-only">Fundo da prévia</span>
+              <select id="background">
+                <option value="dark">Fundo escuro</option>
+                <option value="light">Fundo claro</option>
+              </select>
+            </label>
+          </div>
+          <div class="preview-canvas" id="preview-canvas" data-background="dark">
+            <svg id="logo-stage" role="img" aria-labelledby="logo-preview-title">
+              <title id="logo-preview-title">Prévia da animação do logo</title>
+            </svg>
+            <span class="canvas-label" id="current-pose" aria-live="off">LP</span>
+          </div>
+
+          <fieldset class="transport" id="transport" disabled>
+            <legend class="sr-only">Reprodução e linha do tempo</legend>
+            <div class="transport-row">
+              <div class="transport-buttons">
+                <button id="reset" class="icon-button" type="button" aria-label="Voltar ao início" title="Voltar ao início">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7Z" /></svg>
+                </button>
+                <button id="reverse" class="icon-button" type="button" aria-label="Reproduzir para trás" title="Reproduzir para trás">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 5-11 7 11 7Z" /></svg>
+                </button>
+                <button id="play" class="play-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-icon" d="m8 5 11 7-11 7Z" /><path id="pause-icon" d="M8 5v14M16 5v14" hidden /></svg>
+                  <span id="play-label">Reproduzir</span>
+                </button>
+              </div>
+              <output id="time-display" for="timeline" aria-live="off">0,00 s / 6,00 s</output>
+            </div>
+            <label for="timeline" class="sr-only">Posição na animação</label>
+            <input id="timeline" class="timeline" type="range" min="0" max="100" step="0.1" value="0" />
+            <div class="timeline-marks" aria-hidden="true"><span>LP</span><span>Símbolo</span><span>&lt;/&gt;</span></div>
+          </fieldset>
+        </section>
+
+        <aside class="settings-panel" aria-labelledby="settings-heading">
+          <div class="panel-heading"><h2 id="settings-heading">Ajustes da animação</h2></div>
+          <fieldset id="settings" disabled>
+            <legend class="sr-only">Configuração</legend>
+            <div class="setting">
+              <label for="duration">Duração total <output id="duration-value" for="duration">6,0 s</output></label>
+              <input id="duration" type="range" min="1" max="20" step="0.1" value="6" />
+              <p>Tempo dividido entre as duas transições.</p>
+            </div>
+            <div class="setting">
+              <label for="speed">Velocidade da prévia</label>
+              <select id="speed">
+                <option value="0.25">0,25× · Bem devagar</option>
+                <option value="0.5">0,5× · Devagar</option>
+                <option value="1" selected>1× · Normal</option>
+                <option value="1.5">1,5× · Rápida</option>
+                <option value="2">2× · Mais rápida</option>
+              </select>
+              <p>Altera a reprodução, sem mudar a duração definida.</p>
+            </div>
+            <div class="setting">
+              <label for="ease">Ritmo da transição</label>
+              <select id="ease">
+                <option value="power2.inOut">Suave · Acelera e desacelera</option>
+                <option value="none">Linear · Ritmo constante</option>
+              </select>
+            </div>
+            <div class="setting">
+              <label for="morph">Movimento das peças</label>
+              <select id="morph">
+                <option value="linear">Direto · Interpola os pontos</option>
+                <option value="rotational">Rotacional · Explora o giro</option>
+              </select>
+            </div>
+            <div class="settings-actions">
+              <button id="export" type="button">Exportar ajustes <span aria-hidden="true">↓</span></button>
+              <button id="defaults" type="button" class="quiet-button">Restaurar padrão</button>
+            </div>
+          </fieldset>
+          <p id="editor-status" class="editor-status" role="status" aria-live="polite">Preparando prévia…</p>
+        </aside>
+      </div>
+
+      <section class="poses-panel" aria-labelledby="poses-heading">
+        <div class="poses-heading"><h2 id="poses-heading">Posições de referência</h2><p>Selecione uma posição ou arraste a linha do tempo para explorar os intervalos.</p></div>
+        <div class="pose-buttons">
+          <button type="button" class="pose-button" data-pose="0" aria-current="step" disabled>
+            <img src="../../src/assets/brand/motion/lp.svg" alt="" width="96" height="56" />
+            <span><small>01 · INÍCIO</small><strong>LP</strong></span><span class="pose-progress">0%</span>
+          </button>
+          <button type="button" class="pose-button" data-pose="1" disabled>
+            <img src="../../src/assets/brand/motion/symbol.svg" alt="" width="96" height="56" />
+            <span><small>02 · INTERMEDIÁRIA</small><strong>Símbolo</strong></span><span class="pose-progress">50%</span>
+          </button>
+          <button type="button" class="pose-button" data-pose="2" disabled>
+            <img src="../../src/assets/brand/motion/code.svg" alt="" width="96" height="56" />
+            <span><small>03 · FINAL</small><strong>&lt;/&gt;</strong></span><span class="pose-progress">100%</span>
+          </button>
+        </div>
+      </section>
+      <footer class="editor-footer"><p>Prévia independente do portfólio. Nada é publicado ao ajustar os controles.</p><p>As preferências ficam salvas neste navegador.</p></footer>
+    </main>
+    <script type="module" src="./editor.ts"></script>
+  </body>
+</html>

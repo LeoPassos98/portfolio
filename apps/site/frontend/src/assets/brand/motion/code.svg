@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1566.1851 895.26216">
+  <defs>
+    <linearGradient id="linearGradient222">
+      <stop offset="0" stop-color="#892ec5" stop-opacity="1" />
+      <stop offset="1" stop-color="#123091" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="linearGradient219">
+      <stop offset="0" stop-color="#ffba05" stop-opacity="1" />
+      <stop offset="1" stop-color="#ff6005" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="linearGradient215">
+      <stop offset="0" stop-color="#aa2ec3" stop-opacity="1" />
+      <stop offset="1" stop-color="#4b2fc8" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="linearGradient200">
+      <stop offset="0" stop-color="#ffdf00" stop-opacity="1" />
+      <stop offset="1" stop-color="#ff6805" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="linearGradient167">
+      <stop offset="0" stop-color="#d94072" stop-opacity="1" />
+      <stop offset="1" stop-color="#aa2ec3" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient xlink:href="#linearGradient167" id="linearGradient170" gradientUnits="userSpaceOnUse" x1="698.1358" y1="877.6297" x2="512.83221" y2="692.32611" gradientTransform="matrix(-1.6433369,0.84031084,0.09393792,1.8433269,1788.7216,-1646.6996)" />
+    <linearGradient xlink:href="#linearGradient222" id="linearGradient171" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.4184791,0,0,1.4184791,1898.9043,-651.58366)" x1="308" y1="785.65002" x2="449" y2="918.65002" />
+    <linearGradient xlink:href="#linearGradient200" id="linearGradient201" x1="341.57242" y1="772.30865" x2="513.70929" y2="947.4455" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1.4184791,0,0,1.4184791,-330.59047,-601.82476)" />
+    <linearGradient xlink:href="#linearGradient215" id="linearGradient212" gradientUnits="userSpaceOnUse" gradientTransform="matrix(-1.4184791,0,0,1.4184791,1839.9417,-592.52558)" x1="414.50146" y1="585.4986" x2="233.49863" y2="766.5014" />
+    <linearGradient xlink:href="#linearGradient219" id="linearGradient220" x1="670.88739" y1="531.16461" x2="372.37994" y2="827.77362" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1.4184791,0,0,1.4184791,-480.91856,-663.93141)" />
+  </defs>
+  <path d="m 1556.1851,447.63095 -94.5637,-94.56372 -399.5637,399.56372 189.1274,6e-5 z" id="path195" fill="url(#linearGradient171)" fill-rule="evenodd" />
+  <path id="path216" d="m 1251.1868,142.63101 -189.1253,0.001 399.5579,399.5664 94.5657,-94.56564 z" fill="url(#linearGradient212)" fill-rule="evenodd" />
+  <path id="path218" d="M 1074.363,76.865691 958.54848,10.000122 491.82208,818.39392 607.64081,885.2619 Z" fill="url(#linearGradient170)" fill-rule="evenodd" />
+  <path d="M 104.56707,353.06384 9.9999293,447.63098 314.99991,752.63099 l 189.12872,2e-5 z" id="path172" fill="url(#linearGradient201)" fill-opacity="1" fill-rule="evenodd" />
+  <path id="path181" d="M 314.99991,142.63101 9.9999293,447.63103 104.56426,542.19536 502.95391,143.80568 Z" fill="url(#linearGradient220)" fill-rule="evenodd" />
+</svg>
