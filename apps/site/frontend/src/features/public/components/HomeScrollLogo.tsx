@@ -90,31 +90,24 @@ export function HomeScrollLogo() {
         }
         positions = stops.map(({ section }) => scrollTarget(section));
         const hero = stops[0].section;
-        const heroContent = hero.querySelector<HTMLElement>(".home-hero-content");
-        if (heroContent) {
+        const heroArtwork = hero.querySelector<HTMLElement>(".home-hero-artwork");
+        if (heroArtwork) {
           // Measure the compact destination without the previous scroll transform.
           svg.style.removeProperty("transform");
           const compact = svg.getBoundingClientRect();
-          const content = heroContent.getBoundingClientRect();
-          const contentStyle = getComputedStyle(heroContent);
-          const heroStyle = getComputedStyle(hero);
-          const heroBounds = hero.getBoundingClientRect();
-          const heroTop = heroBounds.top + window.scrollY - positions[0];
-          const paddingLeft = parseFloat(contentStyle.paddingLeft) || 0;
-          const paddingRight = parseFloat(contentStyle.paddingRight) || 0;
-          const paddingTop = parseFloat(heroStyle.paddingTop) || 0;
-          const paddingBottom = parseFloat(heroStyle.paddingBottom) || 0;
-          const width = Math.max(1, content.width - paddingLeft - paddingRight);
-          const height = Math.max(1, Math.min(heroBounds.height, innerHeight - heroTop));
+          const artwork = heroArtwork.getBoundingClientRect();
+          const artworkTop = artwork.top + window.scrollY - positions[0];
+          const homeStyle = getComputedStyle(home);
+          const heroScale = parseFloat(homeStyle.getPropertyValue("--home-hero-logo-scale")) || 1;
           const scale = Math.min(
-            width / Math.max(1, compact.width),
-            Math.max(1, height - paddingTop - paddingBottom) / Math.max(1, compact.height),
-          );
+            artwork.width / Math.max(1, compact.width),
+            artwork.height / Math.max(1, compact.height),
+          ) * heroScale;
           heroPlacement = {
             scale,
-            x: content.left + paddingLeft + (width - compact.width * scale) / 2 - compact.left,
-            y: heroTop + (height - compact.height * scale) / 2 - compact.top,
-            opacity: parseFloat(getComputedStyle(home).getPropertyValue("--home-hero-logo-opacity")) || 0.2,
+            x: artwork.left + (artwork.width - compact.width * scale) / 2 - compact.left,
+            y: artworkTop + (artwork.height - compact.height * scale) / 2 - compact.top,
+            opacity: parseFloat(homeStyle.getPropertyValue("--home-hero-logo-opacity")) || 1,
           };
         }
         if (contact) {
@@ -227,7 +220,7 @@ export function HomeScrollLogo() {
       });
     });
     observer.observe(home);
-    home.querySelectorAll(".home-projects-heading, .home-featured-project").forEach((element) => {
+    home.querySelectorAll(".home-hero-artwork, .home-projects-heading, .home-featured-project").forEach((element) => {
       observer.observe(element);
     });
 

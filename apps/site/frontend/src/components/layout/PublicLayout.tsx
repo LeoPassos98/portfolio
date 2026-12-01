@@ -9,11 +9,6 @@ import { ActionLink, ArrowIcon, Button } from "../ui/PortfolioUI";
 
 type Theme = "light" | "dark";
 const themeKey = "portfolio-theme";
-const sections = [
-  { id: "projetos", label: "Projetos" },
-  { id: "sobre", label: "Sobre" },
-  { id: "contato", label: "Contato" },
-];
 
 function ThemeIcon({ dark }: { dark: boolean }) {
   return (
@@ -107,34 +102,36 @@ function initialTheme(): Theme {
   return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-function HomeFooterContent() {
+function PublicFooter() {
   return (
-    <div className="site-container site-footer-home-content">
-      <a
-        href="#portfolio-top"
-        className="site-footer-home-brand"
-        aria-label="Leonardo Passos · início"
-      >
-        <img src={whiteSymbol} alt="" width={36} height={36} />
-        <span>
-          <strong>Leonardo Passos</strong>
-          <span>Desenvolvedor de Software</span>
-        </span>
-      </a>
-      <p className="site-footer-home-copyright">
-        © {new Date().getFullYear()} Leonardo Passos
-      </p>
-      <ActionLink
-        href="#portfolio-top"
-        variant="secondary"
-        size="sm"
-        className="site-footer-home-top"
-        aria-label="Voltar ao topo"
-      >
-        <span>Voltar ao topo</span>
-        <ArrowIcon />
-      </ActionLink>
-    </div>
+    <footer className="portfolio-theme site-footer" data-theme="dark">
+      <div className="site-container site-footer-content">
+        <a
+          href="#portfolio-top"
+          className="site-footer-brand"
+          aria-label="Leonardo Passos · início"
+        >
+          <img src={whiteSymbol} alt="" width={36} height={36} />
+          <span>
+            <strong>Leonardo Passos</strong>
+            <span>Desenvolvedor de Software</span>
+          </span>
+        </a>
+        <p className="site-footer-copyright">
+          © {new Date().getFullYear()} Leonardo Passos
+        </p>
+        <ActionLink
+          href="#portfolio-top"
+          variant="secondary"
+          size="sm"
+          className="site-footer-top"
+          aria-label="Voltar ao topo"
+        >
+          <span>Voltar ao topo</span>
+          <ArrowIcon />
+        </ActionLink>
+      </div>
+    </footer>
   );
 }
 
@@ -145,8 +142,6 @@ function PublicLayout({ children, headerContactHref = "/#contato" }: {
   const { pathname } = useLocation();
   const isHome = pathname === "/";
   const [theme, setTheme] = useState<Theme>(initialTheme);
-  const sectionHref = (section: string) =>
-    pathname === "/" ? `#${section}` : `/#${section}`;
 
   useEffect(() => {
     try {
@@ -155,21 +150,6 @@ function PublicLayout({ children, headerContactHref = "/#contato" }: {
       /* Optional preference. */
     }
   }, [theme]);
-
-  function navLinks() {
-    return sections.map((section) => (
-      <a
-        key={section.id}
-        href={sectionHref(section.id)}
-        className="site-nav-link"
-        aria-current={
-          !isHome && section.id === "projetos" ? "page" : undefined
-        }
-      >
-        {section.label}
-      </a>
-    ));
-  }
 
   return (
     <div
@@ -188,42 +168,7 @@ function PublicLayout({ children, headerContactHref = "/#contato" }: {
       <main id="conteudo" tabIndex={-1}>
         {children}
       </main>
-      <footer
-        className={`portfolio-theme site-footer${isHome ? " site-footer--home" : ""}`}
-        data-theme="dark"
-      >
-        {isHome ? <HomeFooterContent /> : (
-          <div className="site-container">
-            <div className="site-footer-grid">
-              <div className="site-footer-brand">
-                <Link
-                  to="/"
-                  aria-label="Leonardo Passos · início"
-                  className="site-brand"
-                >
-                  <img src={whiteLogo} alt="" />
-                </Link>
-                <p>Desenvolvedor de Software · Produtos web completos</p>
-              </div>
-              <nav aria-label="Navegação do rodapé">{navLinks()}</nav>
-              <a
-                className="site-text-link"
-                href="https://github.com/LeoPassos98"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub ↗
-              </a>
-            </div>
-            <div className="site-footer-bottom">
-              <p>© {new Date().getFullYear()} Leonardo Passos</p>
-              <a href="#portfolio-top" className="site-text-link">
-                Voltar ao topo ↑
-              </a>
-            </div>
-          </div>
-        )}
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

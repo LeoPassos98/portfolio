@@ -2,64 +2,42 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import {
-  ActionLink,
   ArrowIcon,
   Button,
   Card,
 } from "../../../components/ui/PortfolioUI";
 import { PublicLayout } from "../../../components/layout/PublicLayout";
-import { osLoginUrl } from "../../../shared/lib/osLinks";
 import { HomeLogoSlot, HomeScrollLogo } from "../components/HomeScrollLogo";
 import { ProcessDiagram } from "../components/ProcessDiagram";
 import { RequirementsIcon } from "../components/RequirementsIcon";
+import { ServiceOrderProjectCard } from "../components/ServiceOrderProjectCard";
 import type { RequirementsIconKind } from "../components/RequirementsIcon";
-import dashboardScreenshot from "../../../assets/projects/sistema-os/dashboard-desktop.webp";
 
 function HeroSection() {
   return (
     <section className="site-hero home-hero home-logo-section" aria-labelledby="home-hero-title">
       <HomeLogoSlot pose="lp" />
       <div className="site-container home-hero-content">
-        <p className="home-hero-identity site-eyebrow">
-          LEONARDO PASSOS · DESENVOLVEDOR DE SOFTWARE
-        </p>
-        <div className="home-hero-copy">
-          <h1 id="home-hero-title">
-            Soluções em forma
-            <span className="home-hero-title-ending"> de software.</span>
-          </h1>
-          <p className="home-hero-description">
-            Projetos que combinam planejamento, arquitetura e experiência de uso.
-            Funcionais, intuitivos e bem estruturados.
+        <div className="home-hero-top">
+          <div className="home-hero-artwork" aria-hidden="true" />
+          <p className="home-hero-identity site-eyebrow">
+            LEONARDO PASSOS · DESENVOLVEDOR DE SOFTWARE
           </p>
         </div>
-        <div className="home-hero-actions">
-          <ActionLink href="#projetos" variant="primary" size="lg">
-            Explorar projetos
-            <ArrowIcon />
-          </ActionLink>
-          <ActionLink href="#contato" variant="secondary" size="lg">
-            Entrar em contato
-          </ActionLink>
+        <div className="home-hero-intro">
+          <div className="home-hero-copy">
+            <h1 id="home-hero-title">
+              Por que isso ainda é feito desse jeito?
+            </h1>
+            <p className="home-hero-description">
+              É essa pergunta que me leva a criar. Identifico processos que podem
+              funcionar melhor e desenvolvo soluções de software com planejamento,
+              arquitetura e atenção à experiência de uso.
+            </p>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function ProjectScreenshot() {
-  return (
-    <div className="home-featured-screenshot w-full overflow-hidden rounded-2xl border border-border site-shadow-raised">
-      <img
-        src={dashboardScreenshot}
-        alt="Dashboard do Sistema OS com indicadores e ordens de serviço em um ambiente demonstrativo."
-        width={1440}
-        height={900}
-        loading="lazy"
-        decoding="async"
-        className="block h-auto"
-      />
-    </div>
   );
 }
 
@@ -82,47 +60,7 @@ function ProjectsSection() {
             </h2>
           </div>
 
-          <Card className="home-featured-project grid lg:grid-cols-2">
-            <div className="flex flex-col p-4 sm:p-6 lg:p-8">
-              <p className="text-primary text-sm font-semibold site-eyebrow uppercase">
-                Projeto em destaque
-              </p>
-              <div className="flex flex-1 flex-col justify-center pt-4 sm:pt-5">
-                <h3 className="text-heading">
-                  Sistema de Gestão de Ordens de Serviço
-                </h3>
-                <div className="mt-4 lg:hidden">
-                  <ProjectScreenshot />
-                </div>
-                <p className="text-foreground mt-3 text-sm leading-6 sm:text-base">
-                  Aplicação full stack para centralizar clientes, equipe e ordens de
-                  serviço, com fluxos administrativos e operacionais protegidos por
-                  autenticação e regras de negócio reais.
-                </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-3">
-                  <ActionLink to="/projetos/sistema-os" variant="primary">
-                    Conhecer o projeto
-                    <ArrowIcon />
-                  </ActionLink>
-                  <ActionLink href={osLoginUrl} variant="secondary">
-                    Testar aplicação
-                  </ActionLink>
-                </div>
-              </div>
-              <ul
-                className="text-neutral mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs"
-                aria-label="Tecnologias do projeto"
-              >
-                {["React", "TypeScript", "NestJS", "PostgreSQL"].map(
-                  (technology) => <li key={technology}>{technology}</li>,
-                )}
-              </ul>
-            </div>
-
-            <div className="home-featured-preview hidden items-center p-8 lg:flex">
-              <ProjectScreenshot />
-            </div>
-          </Card>
+          <ServiceOrderProjectCard />
         </div>
       </div>
     </section>
@@ -789,26 +727,22 @@ function AboutSection() {
         </div>
         <div className="text-foreground space-y-5 text-lg leading-8">
           <p>
-            Sou Leonardo Passos, desenvolvedor de software. Minha trajetória
-            envolve diferentes experiências com programação, desenvolvimento de
-            aplicações e automação, explorando tecnologias para transformar ideias
-            em soluções funcionais.
+            Minha relação com tecnologia começou cedo, ainda na infância,
+            explorando computadores e tentando entender como as coisas
+            funcionavam. Com o tempo, esse interesse se expandiu para programação,
+            eletrônica, automação e projetos que combinam software e hardware.
           </p>
           <p>
-            Ao longo desse caminho, trabalhei com diferentes desafios, desde a
-            integração entre software e hardware até o desenvolvimento de sistemas
-            e aplicações. Essas experiências contribuíram para ampliar minha visão
-            sobre tecnologia e sobre as diferentes formas de resolver problemas.
+            O que mais me atrai no desenvolvimento de software é a possibilidade
+            de criar soluções personalizadas. Gosto especialmente de identificar
+            problemas que poderiam ser resolvidos de maneira mais simples,
+            eficiente ou inteligente com o uso da tecnologia.
           </p>
           <p>
-            Tenho interesse em compreender não apenas como uma solução funciona,
-            mas também as decisões que a tornam útil, segura e sustentável ao
-            longo do tempo.
-          </p>
-          <p>
-            Hoje, sigo desenvolvendo minhas competências e construindo soluções
-            com atenção à arquitetura, à experiência do usuário e à qualidade
-            técnica.
+            Procuro compreender o problema antes de escolher a solução. Para mim,
+            programar não é apenas escrever código, mas conectar conhecimentos,
+            avaliar possibilidades e transformar necessidades em ferramentas que
+            realmente funcionem.
           </p>
         </div>
       </div>

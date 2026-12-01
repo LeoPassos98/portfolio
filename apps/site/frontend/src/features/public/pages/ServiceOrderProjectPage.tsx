@@ -14,7 +14,7 @@ function ProjectHero() {
     <section className="site-hero px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto site-container">
         <a
-          href="/#projetos"
+          href="/projetos/"
           className="site-text-link inline-flex items-center gap-2 text-sm"
         >
           <span aria-hidden="true">←</span>

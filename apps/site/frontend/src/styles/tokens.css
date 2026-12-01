@@ -78,7 +78,8 @@
   --site-space-8: 4rem;
   --site-radius-sm: 0.375rem;
   --site-radius-control: 0.625rem;
-  --site-radius-card: 1rem;
+  --site-radius-card: 0.8rem;
+  --site-radius-header: 0.8rem;
   --site-radius-pill: 999px;
   --site-border-width: 1px;
   --site-focus-width: 3px;
