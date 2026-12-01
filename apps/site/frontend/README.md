@@ -35,6 +35,16 @@ A página temporária `/design-lab` e seus arquivos foram removidos após a ado�
 
 A Home usa um único logo em uma camada fixa no fundo, com GSAP/MorphSVG e ScrollTrigger e geometria compartilhada com o editor local. O Hero organiza logo, identificação e texto em uma coluna centralizada, sem botões, no desktop e no mobile. A área do LP fica no topo, acima da identificação, aproveitando o espaço até a altura relativa de início do conteúdo de Projetos. O SVG é centralizado nessa área, com ampliação adicional de 12%, e ao rolar até Projetos encolhe e se desloca até a posição compacta no topo esquerdo. Marcadores nas quatro primeiras seções mantêm a sequência LP → símbolo → `</>` → LP; a faixa superior do Hero tem altura zero, e as seções seguintes preservam suas faixas de encaixe. A partir de Projetos, a posição permanece fixa e a rolagem muda a forma e a opacidade. Movimento reduzido troca poses, posição e tamanho sem interpolação. A animação de fundo antiga continua removida.
 
+A Home usa o [Dark Veil do React Bits](https://reactbits.dev/backgrounds/dark-veil), adaptado em `src/components/backgrounds/`. O renderer utiliza WebGL 2 nativo, sem dependência adicional. Os shaders e o componente preservam a atribuição à fonte; a licença MIT + Commons Clause está em `react-bits.LICENSE`. O fundo ocupa toda a janela, inclusive atrás do Header e nas laterais, enquanto o conteúdo mantém sua largura máxima.
+
+`HomeAmbientBackground.tsx` compartilha a configuração entre os temas e lê as variáveis `--home-veil-*` de `site.css`: cor, velocidade, escala, rotação, fluxo, deformação, brilho, reflexo, luz difusa, granulação, qualidade e força do mouse. O tema claro usa o mesmo véu com composição própria para fundo claro e um multiplicador global de intensidade de 0,4; o escuro usa 1. Não existem trajetórias ou shaders separados por tema. Recarregue a página após alterar os parâmetros CSS.
+
+O mouse de ponteiros precisos deforma o véu suavemente. Toques não dirigem o efeito nem bloqueiam a rolagem. O GSAP/ScrollTrigger existente controla um valor de progresso lido pelo shader; `--home-veil-scroll-strength` e `--home-veil-scroll-smoothing` ajustam a reação à rolagem. A animação do logo permanece independente. Movimento reduzido mantém o véu estático e desativa a reação ao mouse e à rolagem; a preferência é acompanhada durante a sessão.
+
+O desenho é limitado a 30 quadros por segundo, densidade de pixels máxima de 1, 1,2 milhão de pixels na composição e 320 mil no campo do véu. A animação pausa quando a aba fica oculta. Esses limites reduzem trabalho, mas WebGL tem custo diferente do fundo anterior de texturas; não há garantia de desempenho em qualquer dispositivo.
+
+As duas texturas transparentes de `src/assets/ambient/` são uma alternativa estática enquanto WebGL inicializa, quando não está disponível ou se seu contexto é perdido. Para regenerar somente essa alternativa após mudar as cores da marca, execute `python3 apps/site/frontend/scripts/generate-ambient-textures.py` na raiz. O script usa Python padrão, lê os tokens e gera os PNGs de 512 × 512 px.
+
 ## Validar e gerar o build
 
 Para explorar duração e reprodução das posições do logo, consulte o [editor local de movimento](../../../docs/setup.md#editor-local-de-movimento-do-logo). O experimento usa `npm run dev:motion` e não faz parte do build público.

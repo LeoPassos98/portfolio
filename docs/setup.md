@@ -211,6 +211,18 @@ O `/login` é a entrada única, com geração via `POST /demo/access`, exibiçã
 
 A identidade aprovada está em `apps/site/frontend/src/styles/tokens.css`, importada por `src/index.css`. Os tokens semânticos `--site-*` usam escopo `.portfolio-theme` e variante `data-theme="dark"`; componentes consomem referências em vez de cores literais. `src/styles/site.css` e `src/components/ui/PortfolioUI.tsx` aplicam essa base à Home e ao estudo de caso. A paleta padrão do Tailwind fica desativada. Não há instalação adicional.
 
+O fundo da Home usa o [Dark Veil do React Bits](https://reactbits.dev/backgrounds/dark-veil), com fonte adaptada em `apps/site/frontend/src/components/backgrounds/` e licença MIT + Commons Clause preservada em `react-bits.LICENSE`. Não há comando de instalação adicional: o renderer usa WebGL 2 nativo, e o controle de rolagem usa o GSAP/ScrollTrigger já instalado no pacote.
+
+`HomeAmbientBackground.tsx` lê uma configuração compartilhada `--home-veil-*` em `site.css`. Velocidade, escala, rotação, fluxo, deformação, brilho e reação ao mouse são comuns aos temas; o tema ajusta a composição para fundo claro e a intensidade global. `--home-veil-scroll-strength` controla a reação à rolagem e `--home-veil-scroll-smoothing` sua suavização em segundos. Recarregue a página após editar esses parâmetros.
+
+O renderer limita a resolução e a taxa de quadros, pausa em abas ocultas e mantém um quadro estático com movimento reduzido. Em dispositivos sem WebGL 2 ou após perda de contexto, duas texturas PNG transparentes servem como alternativa estática. Para regenerar apenas essa alternativa após mudar as cores da marca, use Python 3 padrão na raiz:
+
+```bash
+python3 apps/site/frontend/scripts/generate-ambient-textures.py
+```
+
+O gerador lê `--site-brand-blue` e `--site-brand-purple` em `tokens.css` e grava os arquivos de 512 × 512 px em `apps/site/frontend/src/assets/ambient/`. Ele não participa do build nem da execução do Dark Veil.
+
 A preferência de tema usa somente `localStorage` (`portfolio-theme`); o valor inicial segue o sistema quando não há escolha salva. Sem API ou banco. A página temporária Design Lab, sua rota e seus aliases foram removidos após a adoção da base. O endereço `/design-lab` segue o fallback da Home em desenvolvimento e produção. Consulte [base visual e histórico](design-lab.md).
 
 ### Editor local de movimento do logo

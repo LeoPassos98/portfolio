@@ -6,6 +6,7 @@ import whiteLogo from "../../assets/brand/logo_name_all_white.svg";
 import colorSymbol from "../../assets/brand/logo_symbol.svg";
 import whiteSymbol from "../../assets/brand/logo_symbol_all_white.svg";
 import { ActionLink, ArrowIcon, Button } from "../ui/PortfolioUI";
+import { HomeAmbientBackground } from "./HomeAmbientBackground";
 
 type Theme = "light" | "dark";
 const themeKey = "portfolio-theme";
@@ -157,6 +158,7 @@ function PublicLayout({ children, headerContactHref = "/#contato" }: {
       data-theme={theme}
       id="portfolio-top"
     >
+      {isHome && <HomeAmbientBackground theme={theme} />}
       <a href="#conteudo" className="site-skip">
         Pular para o conteúdo
       </a>

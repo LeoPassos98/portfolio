@@ -17,10 +17,10 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Configuração e entrada  | Metadados, inicialização, rotas, providers, build e publicação do frontend        | 14 |
 | Infraestrutura HTTP     | Cliente Axios local ao Sistema OS, ambiente e CSRF em memória                           | 1 |
 | Infraestrutura de dados | QueryClient local ao Sistema OS para cache e coordenação de server state                | 1 |
-| Estilos e tema          | Estilos globais e tokens visuais                                                  | 4 |
-| Componentes UI          | Elementos reutilizáveis da interface                                              | 8 |
+| Estilos e tema          | Estilos globais, tokens visuais e geração de texturas                              | 6 |
+| Componentes UI          | Elementos reutilizáveis da interface                                              | 10 |
 | Componentes de feedback | Comunicação de estados, confirmações e proteção de alterações pendentes           | 8 |
-| Layouts                 | Estruturas compartilhadas de páginas                                              | 4 |
+| Layouts                 | Estruturas compartilhadas de páginas                                              | 5 |
 | Área pública            | Portfólio profissional e apresentação pública dos projetos                        | 11 |
 | Experimentos locais do site | Editor independente para explorar as posições e o movimento do logo          | 3 |
 | Ambiente DEMO           | Geração pública de credenciais temporárias e continuação explícita para o login   | 3 |
@@ -32,7 +32,7 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Meu perfil              | Autoatendimento de dados pessoais e senha para qualquer usuário autenticado       | 5 |
 | Navegação entre aplicações | Links externos configuráveis entre portfólio e Sistema OS | 2 |
 
-Total: **113 arquivos relevantes**, contados uma vez por pacote e família.
+Total: **118 arquivos relevantes**, contados uma vez por pacote e família.
 
 ## Sumário
 
@@ -109,14 +109,16 @@ Diretórios: `apps/sistema-os/frontend/src/shared/lib/query/`
 
 Centraliza os estilos globais e os tokens visuais utilizados pela interface.
 
-Diretórios: `apps/site/frontend/src/`, `apps/site/frontend/src/styles/`, `apps/sistema-os/frontend/src/`
+Diretórios: `apps/site/frontend/src/`, `apps/site/frontend/src/styles/`, `apps/site/frontend/src/components/backgrounds/`, `apps/site/frontend/scripts/`, `apps/sistema-os/frontend/src/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
 | 1 | `apps/site/frontend/src/index.css` | Importa a fundação visual e os estilos públicos; mapeia utilitários semânticos e desativa a paleta padrão do Tailwind. |
 | 2 | `apps/sistema-os/frontend/src/index.css` | Importa o Tailwind CSS, define tokens de tipografia, raio e cores e mantém as animações discretas de entrada, saída e progresso das notificações, com redução de movimento para as transições. |
 | 3 | `apps/site/frontend/src/styles/tokens.css` | Fonte única dos tokens aprovados do site: cores por tema, tipografia, dimensões, espaçamento, raios, sombras e movimento. |
-| 4 | `apps/site/frontend/src/styles/site.css` | Estilos públicos e componentes UI: Header e rodapé compartilhados, catálogo, foco, tipografia, cards e ações. Define a composição responsiva do logo fixo e das seções, usando cores dos tokens. |
+| 4 | `apps/site/frontend/src/styles/site.css` | Estilos públicos e componentes UI: Header e rodapé compartilhados, catálogo, foco, tipografia, cards e ações. Define a composição responsiva do logo fixo e das seções, a configuração compartilhada do Dark Veil e sua alternativa estática, usando cores dos tokens. |
+| 5 | `apps/site/frontend/scripts/generate-ambient-textures.py` | Gera as duas texturas PNG transparentes usadas como alternativa estática ao Dark Veil. Usa cores dos tokens, gaussianas irregulares, suavização de faixas no alfa e Python padrão com sementes fixas. |
+| 6 | `apps/site/frontend/src/components/backgrounds/DarkVeil.css` | Dimensiona o contêiner e o canvas do Dark Veil sem interferir na composição do conteúdo. |
 
 ---
 
@@ -124,7 +126,7 @@ Diretórios: `apps/site/frontend/src/`, `apps/site/frontend/src/styles/`, `apps/
 
 Reúne elementos visuais básicos e reutilizáveis, independentes das regras de features específicas.
 
-Diretórios: `apps/sistema-os/frontend/src/components/ui/`, `apps/site/frontend/src/components/ui/`
+Diretórios: `apps/sistema-os/frontend/src/components/ui/`, `apps/site/frontend/src/components/ui/`, `apps/site/frontend/src/components/backgrounds/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
@@ -136,6 +138,8 @@ Diretórios: `apps/sistema-os/frontend/src/components/ui/`, `apps/site/frontend/
 | 6 | `apps/sistema-os/frontend/src/components/ui/Textarea.tsx` | Campo de texto longo tipado com propriedades nativas. Padroniza dimensões, foco e estado inválido para descrições e observações. |
 | 7 | `apps/sistema-os/frontend/src/components/ui/SearchableSelect.tsx` | Combobox reutilizável sem dependências externas, com busca textual, seleção explícita e lista acessível. |
 | 8 | `apps/site/frontend/src/components/ui/PortfolioUI.tsx` | Ações por link/botão com variantes e tamanhos, loading nativo, cards, badges e seta compartilhados pelas páginas públicas. |
+| 9 | `apps/site/frontend/src/components/backgrounds/DarkVeil.tsx` | Renderer WebGL 2 adaptado do React Bits, com interação por mouse, progresso de rolagem, limites de resolução e quadros, pausa em aba oculta e preferência de movimento reduzido acompanhada durante a sessão. Mantém licença e atribuição no diretório. |
+| 10 | `apps/site/frontend/src/components/backgrounds/darkVeilShaders.ts` | Shaders do campo e da composição do Dark Veil, incluindo a deformação pelo ponteiro e o deslocamento controlado pela rolagem. |
 
 ---
 
@@ -166,10 +170,11 @@ Diretórios: `apps/site/frontend/src/components/layout/`, `apps/sistema-os/front
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/components/layout/PublicLayout.tsx` | Layout público com `PublicHeader` e `PublicFooter` únicos para Home, catálogo e estudo de caso. Header de 72 px com marca de 144 px, contato com chat e texto de 14 px e controle de tema; abaixo de 48 rem usa símbolo de 40 px, contato por ícone, altura aproximada de 50 px e margens laterais de 16 px. Cada página configura apenas `headerContactHref`. Rodapé compacto com símbolo branco, nome, identificação profissional, copyright e botão para o topo da própria página. Preserva tema persistente e skip link, sem variantes por rota para Header ou rodapé. |
+| 1 | `apps/site/frontend/src/components/layout/PublicLayout.tsx` | Layout público com `PublicHeader` e `PublicFooter` únicos para Home, catálogo e estudo de caso. Header de 72 px com marca de 144 px, contato com chat e texto de 14 px e controle de tema; abaixo de 48 rem usa símbolo de 40 px, contato por ícone, altura aproximada de 50 px e margens laterais de 16 px. Cada página configura apenas `headerContactHref`. Rodapé compacto com símbolo branco, nome, identificação profissional, copyright e botão para o topo da própria página. Inclui `HomeAmbientBackground` somente na Home. Preserva tema persistente e skip link, sem variantes por rota para Header ou rodapé. |
 | 2 | `apps/sistema-os/frontend/src/features/auth/components/AuthLayout.tsx` | Centraliza autenticação e bootstrap, com marca apontando ao portfólio externo; permite ampliar apenas o login no desktop para acomodar o painel DEMO ao lado do formulário. |
 | 3 | `apps/sistema-os/frontend/src/components/layout/AppLayout.tsx` | Estrutura as telas internas com header, sidebar recolhível persistida e navegação filtrada pelo perfil da sessão. A identidade autenticada abre o mesmo menu de usuário no desktop e no mobile, com `Meu perfil`, separador e `Sair`, suporte a foco, teclado, Escape e clique externo. |
 | 4 | `apps/sistema-os/frontend/src/components/layout/AppBrand.tsx` | Marca OS com destinos internos via Router ou externos via href, conforme o contexto. |
+| 5 | `apps/site/frontend/src/components/layout/HomeAmbientBackground.tsx` | Integra o Dark Veil à Home, compartilha parâmetros CSS entre temas e fornece progresso de rolagem via GSAP/ScrollTrigger ao shader. Mantém as texturas como alternativa estática, respeita movimento reduzido e remove seus recursos ao desmontar. |
 
 ---
 
