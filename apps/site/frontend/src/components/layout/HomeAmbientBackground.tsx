@@ -7,7 +7,7 @@ import type { DarkVeilProps } from "../backgrounds/DarkVeil";
 gsap.registerPlugin(ScrollTrigger);
 
 type VeilSettings = Pick<DarkVeilProps,
-  "color" | "speed" | "scale" | "rotation" | "flow" | "warp" |
+  "color" | "speed" | "scale" | "positionX" | "driftX" | "lightContrast" | "rotation" | "flow" | "warp" |
   "brightness" | "sheen" | "glow" | "grain" | "quality" | "mouseStrength" | "opacity"
 >;
 
@@ -29,6 +29,9 @@ export function HomeAmbientBackground({ theme }: { theme: "light" | "dark" }) {
       color: style.getPropertyValue("--home-veil-color").trim(),
       speed: number("speed", 0.35),
       scale: number("scale", 1.25),
+      positionX: number("position-x", 0) / 100,
+      driftX: number("drift-x", 6) / 100,
+      lightContrast: number("light-contrast", 2.2),
       rotation: number("rotation", -12),
       flow: number("flow", 0.8),
       warp: number("warp", 0.15),

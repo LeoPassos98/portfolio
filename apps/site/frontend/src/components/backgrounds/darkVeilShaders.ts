@@ -14,6 +14,8 @@ precision highp float;
 uniform vec2 uView;
 uniform vec2 uScale;
 uniform float uZoom;
+uniform float uPositionX;
+uniform float uDriftX;
 uniform vec2 uTurn;
 uniform float uTime;
 uniform float uFlow;
@@ -79,6 +81,7 @@ void main() {
   uv = rotate(0.06 * uFlow * sin(t * 0.17)) * uv;
   uv += 0.05 * uFlow * vec2(sin(t * 0.21), cos(t * 0.13));
   uv += vec2(0.15, -0.20) * uScroll;
+  uv.x -= (uPositionX + sin(t * 0.5) * uDriftX) * 2.0 * uView.x / uView.y;
   uv = anchor + mat2(uTurn.x, uTurn.y, -uTurn.y, uTurn.x) * uv * 2.0 / uZoom;
   uv += uWarp * vec2(sin(uv.y * 6.283 + t * 0.5), cos(uv.x * 6.283 + t * 0.5)) * 0.05;
 
@@ -107,6 +110,7 @@ uniform float uFade;
 uniform float uOpacity;
 uniform float uTime;
 uniform float uLightMode;
+uniform float uLightContrast;
 uniform vec4 uLight;
 out vec4 outColor;
 
@@ -161,7 +165,7 @@ void main() {
 
   float peak = max(light.r, max(light.g, light.b));
   if (uLightMode > 0.5) {
-    float cover = 1.0 - exp(-peak * 1.6);
+    float cover = 1.0 - exp(-peak * 1.6 * uLightContrast);
     vec3 ink = mix(uInk, uInk * 0.82, smoothstep(0.5, 1.0, cover));
     ink = mix(ink, vec3(1.0), clamp(sheen * uSheen * 1.5, 0.0, 1.0) * 0.8);
     float alpha = clamp(cover * 0.85 * (1.0 + grain) + dither, 0.0, 1.0) * mask;

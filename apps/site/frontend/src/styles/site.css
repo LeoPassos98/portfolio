@@ -397,17 +397,21 @@ html:has(.public-site)::-webkit-scrollbar-thumb,
   --home-veil-color: var(--site-brand-purple);
   --home-veil-speed: 0.35;
   --home-veil-scale: 1.25;
+  /* Horizontal position and automatic drift, as percentages of viewport width. */
+  --home-veil-position-x: 10;
+  --home-veil-drift-x: 6;
   --home-veil-rotation: -12;
   --home-veil-flow: 0.8;
   --home-veil-warp: 0.15;
   --home-veil-brightness: 0.55;
+  --home-veil-light-contrast: 2.2;
   --home-veil-sheen: 0.12;
   --home-veil-glow: 0.22;
   --home-veil-grain: 0.015;
   --home-veil-quality: 0.4;
   --home-veil-mouse-strength: 0.35;
   --home-veil-opacity: 0.55;
-  --home-veil-theme-strength: 0.4;
+  --home-veil-theme-strength: 1;
   --home-veil-scroll-strength: 0.7;
   --home-veil-scroll-smoothing: 0.8;
 }

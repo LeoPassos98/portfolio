@@ -12,6 +12,9 @@ export interface DarkVeilProps extends HTMLAttributes<HTMLDivElement> {
   color?: string;
   speed?: number;
   scale?: number;
+  positionX?: number;
+  driftX?: number;
+  lightContrast?: number;
   rotation?: number;
   flow?: number;
   warp?: number;
@@ -36,6 +39,9 @@ type Settings = {
   color: string;
   speed: number;
   scale: number;
+  positionX: number;
+  driftX: number;
+  lightContrast: number;
   rotation: number;
   flow: number;
   warp: number;
@@ -113,6 +119,9 @@ export const DarkVeil = ({
   color = '#6b12ff',
   speed = 0.5,
   scale = 1,
+  positionX = 0,
+  driftX = 0,
+  lightContrast = 1,
   rotation = 0,
   flow = 1,
   warp = 0,
@@ -141,6 +150,9 @@ export const DarkVeil = ({
     color: String(color),
     speed,
     scale: Math.max(0.1, scale),
+    positionX,
+    driftX,
+    lightContrast: Math.max(0, lightContrast),
     rotation,
     flow: Math.max(0, flow),
     warp: Math.max(0, warp),
@@ -267,6 +279,8 @@ export const DarkVeil = ({
       gl.uniform2f(f.uView, view.width, view.height);
       gl.uniform2f(f.uScale, view.width / target.width, view.height / target.height);
       gl.uniform1f(f.uZoom, s.scale);
+      gl.uniform1f(f.uPositionX, s.positionX);
+      gl.uniform1f(f.uDriftX, s.driftX);
       gl.uniform2f(f.uTurn, Math.cos(angle), Math.sin(angle));
       gl.uniform1f(f.uTime, state.clock);
       gl.uniform1f(f.uFlow, s.flow);
@@ -302,6 +316,7 @@ export const DarkVeil = ({
       gl.uniform1f(c.uOpacity, s.opacity);
       gl.uniform1f(c.uTime, state.clock % 1000);
       gl.uniform1f(c.uLightMode, s.lightMode ? 1 : 0);
+      gl.uniform1f(c.uLightContrast, s.lightContrast);
       gl.uniform4f(
         c.uLight,
         (state.lightX * view.width) / view.height,

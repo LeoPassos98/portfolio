@@ -37,13 +37,15 @@ A Home usa um único logo em uma camada fixa no fundo, com GSAP/MorphSVG e Scrol
 
 A Home usa o [Dark Veil do React Bits](https://reactbits.dev/backgrounds/dark-veil), adaptado em `src/components/backgrounds/`. O renderer utiliza WebGL 2 nativo, sem dependência adicional. Os shaders e o componente preservam a atribuição à fonte; a licença MIT + Commons Clause está em `react-bits.LICENSE`. O fundo ocupa toda a janela, inclusive atrás do Header e nas laterais, enquanto o conteúdo mantém sua largura máxima.
 
-`HomeAmbientBackground.tsx` compartilha a configuração entre os temas e lê as variáveis `--home-veil-*` de `site.css`: cor, velocidade, escala, rotação, fluxo, deformação, brilho, reflexo, luz difusa, granulação, qualidade e força do mouse. O tema claro usa o mesmo véu com composição própria para fundo claro e um multiplicador global de intensidade de 0,4; o escuro usa 1. Não existem trajetórias ou shaders separados por tema. Recarregue a página após alterar os parâmetros CSS.
+`HomeAmbientBackground.tsx` compartilha a configuração entre os temas e lê as variáveis `--home-veil-*` de `site.css`: cor, velocidade, escala, rotação, fluxo, deformação, brilho, reflexo, luz difusa, granulação, qualidade e força do mouse. O tema claro usa o mesmo véu com composição própria para fundo claro e um multiplicador global de intensidade de 1, assim como o escuro. Não existem trajetórias ou shaders separados por tema. Recarregue a página após alterar os parâmetros CSS.
 
 O mouse de ponteiros precisos deforma o véu suavemente. Toques não dirigem o efeito nem bloqueiam a rolagem. O GSAP/ScrollTrigger existente controla um valor de progresso lido pelo shader; `--home-veil-scroll-strength` e `--home-veil-scroll-smoothing` ajustam a reação à rolagem. A animação do logo permanece independente. Movimento reduzido mantém o véu estático e desativa a reação ao mouse e à rolagem; a preferência é acompanhada durante a sessão.
 
 O desenho é limitado a 30 quadros por segundo, densidade de pixels máxima de 1, 1,2 milhão de pixels na composição e 320 mil no campo do véu. A animação pausa quando a aba fica oculta. Esses limites reduzem trabalho, mas WebGL tem custo diferente do fundo anterior de texturas; não há garantia de desempenho em qualquer dispositivo.
 
 As duas texturas transparentes de `src/assets/ambient/` são uma alternativa estática enquanto WebGL inicializa, quando não está disponível ou se seu contexto é perdido. Para regenerar somente essa alternativa após mudar as cores da marca, execute `python3 apps/site/frontend/scripts/generate-ambient-textures.py` na raiz. O script usa Python padrão, lê os tokens e gera os PNGs de 512 × 512 px.
+
+`--home-veil-light-contrast` reforça a composição do tema claro sem alterar o contraste do escuro; o valor inicial é 2,2. `--home-veil-position-x` posiciona o padrão horizontalmente em porcentagem da largura da janela: positivo move à direita e negativo à esquerda. `--home-veil-drift-x` controla a amplitude do movimento lateral automático, inicialmente ±6%. Esses ajustes deslocam as coordenadas do shader, mantendo o canvas preenchendo a janela e preservando a reação ao mouse e à rolagem. Recarregue a página após alterá-los.
 
 ## Validar e gerar o build
 
