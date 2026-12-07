@@ -28,7 +28,11 @@ Arquivos privados de ambiente não devem ser movidos, copiados, impressos ou ver
 
 Antes de testes com escrita, confirme tanto `DATABASE_URL` quanto `TEST_DATABASE_URL` em PostgreSQL local `portfolio_test`, inclusive a identidade da conexão. Os wrappers `npm test` e `npm run test:e2e` preparam migrations; use Vitest diretamente quando migrations não estiverem autorizadas e o schema aplicado já tiver sido confirmado.
 
-Toda etapa exige validação local antes de push, incluindo lint, build, testes aplicáveis e navegador. Antes de enviar mudanças estruturais, verifique e proteja os gatilhos e diretórios dos deploys automáticos no Cloudflare e Northflank. Não declare uma etapa concluída com validações obrigatórias pendentes.
+Antes de push, execute as validações locais pertinentes ao escopo: lint, build, testes aplicáveis e navegador para mudanças na aplicação; revisão do Markdown renderizado e do diff para alterações exclusivamente documentais. Validações já aprovadas continuam válidas enquanto o código correspondente não mudar. Não declare uma etapa concluída com validações obrigatórias pendentes.
+
+A conferência e proteção dos gatilhos remotos no Cloudflare e Northflank é obrigatória somente quando a alteração afetar contratos de publicação: raiz ou localização de pacotes executáveis; configurações de deploy, pipelines ou workflows; comandos de instalação, build ou deploy; destino dos artefatos; variáveis, origens ou rotas de infraestrutura; ou migrations e sua execução no pipeline.
+
+Refatorações e movimentos internos de arquivos dentro do mesmo pacote, modularização de componentes e CSS, ajustes visuais, conteúdo e documentação não exigem nova conferência dos painéis quando esses contratos permanecerem inalterados. Para esse escopo, confirme o diff e as validações locais pertinentes e prossiga com o push já autorizado. Falta de autenticação nos provedores ou falha histórica de um job, isoladamente, não justifica bloquear esse envio ou repetir pedidos de confirmação. Se houver evidência concreta de impacto novo na publicação ou em outro serviço, investigue o impacto específico antes de prosseguir.
 
 ---
 

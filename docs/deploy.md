@@ -43,7 +43,7 @@ Os comandos da tabela são procedimentos de publicação e exigem autorização;
 
 Cada Wrangler usa assets em `./dist/`, compatibilidade `2026-09-16` e `not_found_handling: single-page-application`. O fallback serve index com HTTP 200; o Router do site encaminha endereços desconhecidos para `/` com replace no histórico, enquanto o OS resolve guards/login pelo Router. Cada aplicação possui fonte, estilos, assets e favicon próprios.
 
-Builds/previews/PRs, hooks e filtros efetivos precisam ser conferidos no painel antes de enviar mudanças estruturais. A remoção do frontend antigo não deve reativar ou republicar o Worker legado. Não ampliar o CORS da API para permitir hosts de preview.
+Builds/previews/PRs, hooks e filtros efetivos precisam ser conferidos no painel quando a mudança afetar contratos de publicação, conforme os limites de `AGENTS.md`: diretórios dos pacotes, configuração de deploy, pipelines, comandos, destino dos artefatos ou infraestrutura. Refatoração interna, CSS, conteúdo e documentação, mantendo esses contratos, seguem com validações locais e o push já autorizado, sem nova confirmação nos painéis. A remoção do frontend antigo não deve reativar ou republicar o Worker legado. Não ampliar o CORS da API para permitir hosts de preview.
 
 ## Backend e PostgreSQL no Northflank
 
@@ -83,7 +83,7 @@ Quando o banco de testes já estiver validado e migrations não forem autorizada
 
 Na Etapa 8, as consultas de produção limitam-se a GET de páginas, assets e raiz da API, sem autenticar, obter CSRF, gerar DEMOs ou modificar dados. A consulta de disponibilidade não comprova sessões ou regras de negócio em produção; os fluxos com escrita são validados localmente com API real em `portfolio_test`.
 
-Antes de uma publicação futura autorizada, conferir filtros/gatilhos, commit/SHA, variáveis incorporadas ao bundle e artefatos de reversão. Alteração somente no site não deve promover API/OS; alteração somente no OS não deve republicar site ou disparar manutenção do banco. Um Job de migration, quando autorizado por alteração de schema, deve concluir antes da promoção da API.
+Antes de uma publicação autorizada, conferir commit/SHA, validações pertinentes e artefatos. Conferir filtros/gatilhos e demais configurações remotas somente quando os contratos de publicação forem afetados; falta de acesso aos painéis ou falha histórica de job, isoladamente, não bloqueia um push comum dentro de um pacote. Alteração somente no site não deve promover API/OS; alteração somente no OS não deve republicar site ou disparar manutenção do banco. Evidência concreta de impacto novo em outro serviço exige investigação específica. Um Job de migration, quando autorizado por alteração de schema, deve concluir antes da promoção da API.
 
 Depois de uma publicação autorizada, validar HTTPS, assets, refresh de rotas, navegação externa, origem CORS e preflight sem redirects. Testes autenticados ou DEMO em produção exigem conta/ambiente e escopo explicitamente autorizados.
 
