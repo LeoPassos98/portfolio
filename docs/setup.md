@@ -209,11 +209,13 @@ O `/login` é a entrada única, com geração via `POST /demo/access`, exibiçã
 
 ### Base visual do site
 
+O código público está organizado em `src/features/home/` e `src/features/projects/`, com componentes globais em `src/components/` e motor de SVG compartilhado com o editor em `src/shared/lib/`. `src/styles/site.css` importa fundamentos globais e estilos mantidos junto das funcionalidades; a ordem dos imports preserva a composição visual. Não há instalação ou dependência adicional para essa organização. O README do site contém a tabela dos arquivos usados para ajustar conteúdo, fundo, logo e ímã.
+
 A identidade aprovada está em `apps/site/frontend/src/styles/tokens.css`, importada por `src/index.css`. Os tokens semânticos `--site-*` usam escopo `.portfolio-theme` e variante `data-theme="dark"`; componentes consomem referências em vez de cores literais. `src/styles/site.css` e `src/components/ui/PortfolioUI.tsx` aplicam essa base à Home e ao estudo de caso. A paleta padrão do Tailwind fica desativada. Não há instalação adicional.
 
 O fundo da Home usa o [Dark Veil do React Bits](https://reactbits.dev/backgrounds/dark-veil), com fonte adaptada em `apps/site/frontend/src/components/backgrounds/` e licença MIT + Commons Clause preservada em `react-bits.LICENSE`. Não há comando de instalação adicional: o renderer usa WebGL 2 nativo, e o controle de rolagem usa o GSAP/ScrollTrigger já instalado no pacote.
 
-`HomeAmbientBackground.tsx` lê uma configuração compartilhada `--home-veil-*` em `site.css`. Velocidade, escala, rotação, fluxo, deformação, brilho e reação ao mouse são comuns aos temas; o tema ajusta a composição para fundo claro e a intensidade global. `--home-veil-scroll-strength` controla a reação à rolagem e `--home-veil-scroll-smoothing` sua suavização em segundos. Recarregue a página após editar esses parâmetros.
+`HomeAmbientBackground.tsx` lê uma configuração compartilhada `--home-veil-*` em `src/features/home/background/background.css`. Velocidade, escala, rotação, fluxo, deformação, brilho e reação ao mouse são comuns aos temas; o tema ajusta a composição para fundo claro e a intensidade global. `--home-veil-scroll-strength` controla a reação à rolagem e `--home-veil-scroll-smoothing` sua suavização em segundos. Recarregue a página após editar esses parâmetros.
 
 O renderer limita a resolução e a taxa de quadros, pausa em abas ocultas e mantém um quadro estático com movimento reduzido. Em dispositivos sem WebGL 2 ou após perda de contexto, duas texturas PNG transparentes servem como alternativa estática. Para regenerar apenas essa alternativa após mudar as cores da marca, use Python 3 padrão na raiz:
 
@@ -227,7 +229,7 @@ A preferência de tema usa somente `localStorage` (`portfolio-theme`); o valor i
 
 ### Editor local de movimento do logo
 
-O experimento em `apps/site/frontend/experiments/logo-motion/` permite ajustar a transformação LP → símbolo → `</>`. O editor e a Home compartilham `src/features/public/lib/logoMotion.ts` e os três SVGs em `src/assets/brand/motion/`. GSAP/MorphSVG interpola as cinco peças e seus gradientes; ScrollTrigger controla a animação pública pela rolagem. A interface do editor não depende de React, API ou banco.
+O experimento em `apps/site/frontend/experiments/logo-motion/` permite ajustar a transformação LP → símbolo → `</>`. O editor e a Home compartilham `src/shared/lib/logoMotion.ts` e os três SVGs em `src/assets/brand/motion/`. GSAP/MorphSVG interpola as cinco peças e seus gradientes; ScrollTrigger controla a animação pública pela rolagem. A interface do editor não depende de React, API ou banco.
 
 A dependência GSAP pertence somente ao pacote do site (`npm --prefix apps/site/frontend install gsap`); a instalação normal por `npm ci` já usa a versão registrada no lockfile. Ela reúne a transformação dos contornos, a sincronização com a rolagem e o encaixe suave sem adicionar dependências ao Sistema OS.
 
@@ -253,7 +255,7 @@ O início do conteúdo de Como construo, Sobre mim e Contato acompanha a altura 
 
 A opacidade varia de 100% no encaixe a 10% no meio do caminho entre seções, inclusive ao sair do Hero. `--home-hero-logo-opacity: 1` mantém as cores completas no topo da primeira seção, sem atenuação adicional. A curva se distribui por todo o intervalo, suavizando a mudança de direção nos extremos; uma transição de CSS também amortece saltos de rolagem. Com preferência por movimento reduzido, posição, tamanho e pose mudam diretamente, sem interpolação. O desaparecimento final junto a Contato e rodapé permanece gradual, até 0%.
 
-O encaixe da Home usa o `snap` do ScrollTrigger com raio de atração de 20% da altura da tela (`SNAP_VIEWPORT_RATIO = 0.2`, em `HomeScrollLogo.tsx`). A medida define a distância máxima até o ponto de encaixe, não um aumento percentual sobre a força anterior do navegador. Após uma pausa de 100 ms na rolagem, o alinhamento próximo é completado em 280 ms, sem projetar inércia nem obrigar uma parada em cada seção. Fora desse raio, a posição permanece livre. Os destinos incluem as seções e o fim da página, respeitando o deslocamento do header e o limite real de rolagem.
+O encaixe da Home usa o `snap` do ScrollTrigger com raio de atração de 20% da altura da tela (`SNAP_VIEWPORT_RATIO = 0.2`, em `src/features/home/motion/sectionSnap.ts`). A medida define a distância máxima até o ponto de encaixe, não um aumento percentual sobre a força anterior do navegador. Após uma pausa de 100 ms na rolagem, o alinhamento próximo é completado em 280 ms, sem projetar inércia nem obrigar uma parada em cada seção. Fora desse raio, a posição permanece livre. Os destinos incluem as seções e o fim da página, respeitando o deslocamento do header e o limite real de rolagem.
 
 Todos os destinos, incluindo Sobre mim, usam a mesma regra. As posições são lidas novamente no momento do encaixe, a partir da rolagem real, e convertidas para o intervalo atual do ScrollTrigger. Isso evita depender de posições armazenadas antes de mudanças no alinhamento ou no tamanho do conteúdo.
 
@@ -261,7 +263,7 @@ O atributo `data-scroll-magnet` desativa o `scroll-snap-type: y proximity` enqua
 
 A timeline é percorrida de acordo com a distância real entre os pontos de encaixe: LP no Hero, símbolo em Projetos, `</>` em Como construo e LP em Sobre mim. O retorno de código para LP passa pelo símbolo intermediário. As medidas são recalculadas em mudanças de tamanho/conteúdo. Com movimento reduzido, a pose mais próxima é selecionada sem interpolação. Ao chegar ao encerramento com Contato e rodapé, o logo desaparece gradualmente. O fundo grande e o véu da animação anterior continuam removidos.
 
-`--home-section-logo-width` e `--home-section-logo-height`, em `src/styles/site.css`, controlam o tamanho compacto do logo e das faixas de encaixe. A escala e o deslocamento do fundo no Hero são calculados a partir de `.home-hero-artwork`, também observada pelo ResizeObserver para acompanhar mudanças de layout. `--home-hero-logo-scale: 1.12` acrescenta 12% ao tamanho inicial do Hero, sem ampliar o encaixe de Projetos. A transformação das peças usa interpolação direta e ritmo linear associados à rolagem; a mudança de tamanho e posição suaviza a saída e a chegada. As preferências de reprodução do editor não são aplicadas automaticamente ao site.
+`--home-section-logo-width` e `--home-section-logo-height`, em `src/features/home/home.css`, controlam o tamanho compacto do logo e das faixas de encaixe. A escala e o deslocamento do fundo no Hero são calculados a partir de `.home-hero-artwork`, também observada pelo ResizeObserver para acompanhar mudanças de layout. `--home-hero-logo-scale: 1.12` acrescenta 12% ao tamanho inicial do Hero, sem ampliar o encaixe de Projetos. A transformação das peças usa interpolação direta e ritmo linear associados à rolagem; a mudança de tamanho e posição suaviza a saída e a chegada. As preferências de reprodução do editor não são aplicadas automaticamente ao site.
 
 No editor, a linha do tempo permite avançar, retroceder, reproduzir, pausar e selecionar os três estados exatos. Duração, velocidade da prévia, ritmo, interpolação direta/rotacional e fundo claro/escuro ficam salvos em `localStorage` sob `portfolio-logo-motion-editor-v1`, separado da preferência do portfólio. A reprodução começa somente por ação do usuário e pausa quando a aba fica oculta.
 

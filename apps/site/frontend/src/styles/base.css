@@ -1,0 +1,154 @@
+/* Public composition and reusable primitives consume the approved tokens. */
+.public-site {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-font);
+  font-size: var(--site-text-base);
+  line-height: var(--site-leading);
+  overflow-wrap: anywhere;
+}
+/* Keep the page and nested scrollbars on a transparent, theme-aware track. */
+html:has(.public-site) {
+  background: var(--site-bg);
+  color-scheme: light;
+}
+html:has(.public-site[data-theme="dark"]) {
+  background: var(--site-dark-bg);
+  color-scheme: dark;
+}
+html:has(.public-site),
+.public-site,
+.public-site * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--site-control-border) transparent;
+}
+html:has(.public-site)::-webkit-scrollbar,
+.public-site::-webkit-scrollbar,
+.public-site *::-webkit-scrollbar {
+  width: var(--site-space-2);
+  height: var(--site-space-2);
+  background: transparent;
+}
+html:has(.public-site)::-webkit-scrollbar-track,
+html:has(.public-site)::-webkit-scrollbar-corner,
+.public-site::-webkit-scrollbar-track,
+.public-site::-webkit-scrollbar-corner,
+.public-site *::-webkit-scrollbar-track,
+.public-site *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+html:has(.public-site)::-webkit-scrollbar-thumb,
+.public-site::-webkit-scrollbar-thumb,
+.public-site *::-webkit-scrollbar-thumb {
+  border-radius: var(--site-radius-pill);
+  background: var(--site-control-border);
+}
+.public-site main {
+  flex: 1;
+  min-width: 0;
+}
+.public-site :where(h1, h2, h3, h4, h5, h6) {
+  color: var(--site-heading);
+  font-weight: var(--site-weight-semibold);
+  line-height: var(--site-leading-heading);
+  letter-spacing: var(--site-tracking-heading);
+  text-wrap: balance;
+}
+.public-site h1 {
+  font-size: var(--site-text-2xl);
+}
+.public-site h2 {
+  font-size: var(--site-text-xl);
+}
+.public-site h3 {
+  font-size: var(--site-text-lg);
+}
+.public-site h4 {
+  font-size: var(--site-text-base);
+}
+.public-site h5 {
+  font-size: var(--site-text-sm);
+}
+.public-site h6 {
+  font-size: var(--site-text-xs);
+}
+.public-site :where(a, button, [tabindex]):focus-visible {
+  outline: var(--site-focus-width) solid var(--site-primary);
+  outline-offset: var(--site-focus-offset);
+}
+.public-site :where(a, button) {
+  transition:
+    color var(--site-duration) var(--site-easing),
+    background-color var(--site-duration) var(--site-easing),
+    border-color var(--site-duration) var(--site-easing),
+    box-shadow var(--site-duration) var(--site-easing);
+}
+.public-site :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+.public-site :where(button) {
+  cursor: pointer;
+}
+.public-site :where(:disabled) {
+  opacity: var(--site-disabled-opacity);
+  cursor: not-allowed;
+}
+.public-site section[id],
+.public-site #conteudo {
+  scroll-margin-top: var(--site-anchor-offset);
+}
+.public-site .site-container {
+  width: 100%;
+  max-width: var(--site-width-content);
+  margin-inline: auto;
+  padding-inline: var(--site-content-gutter);
+}
+.public-site main > :first-child {
+  width: 100%;
+}
+.public-site main section {
+  padding-block: var(--site-space-8);
+  padding-inline: 0;
+}
+.public-site .site-reading {
+  max-width: var(--site-width-reading);
+}
+.public-site .site-shadow {
+  box-shadow: var(--site-shadow);
+}
+.public-site .site-shadow-raised {
+  box-shadow: var(--site-shadow-raised);
+}
+.public-site .site-hero {
+  background: var(--site-bg);
+}
+.public-site .technology-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--site-space-2);
+}
+.public-site .site-eyebrow {
+  letter-spacing: var(--site-tracking-label);
+  font-weight: var(--site-weight-medium);
+}
+.site-text-link {
+  color: var(--site-primary);
+  text-decoration: underline;
+  text-underline-offset: var(--site-space-1);
+  border-radius: var(--site-radius-sm);
+}
+.site-text-link--plain {
+  text-decoration: none;
+}
+.site-text-link:hover {
+  color: var(--site-primary-hover);
+}
+
+@media (width < 48rem) {
+  .public-site main section {
+    padding-block: var(--site-space-7);
+  }
+}

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowIcon, Button } from "../../../components/ui/PortfolioUI";
-import { RequirementsIcon } from "./RequirementsIcon";
-import type { RequirementsIconKind } from "./RequirementsIcon";
+import { ArrowIcon, Button } from "../../../../components/ui/PortfolioUI";
+import { RequirementsIcon } from "../RequirementsIcon";
+import type { RequirementsIconKind } from "../RequirementsIcon";
 
 // The needs follow Levantamento. Questions and analysis are explanatory synthesis;
 // rules and limits come from the consolidated Notion RFs and conceptual model.

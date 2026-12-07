@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-import lpMarkup from "../../../assets/brand/motion/lp.svg?raw";
-import symbolMarkup from "../../../assets/brand/motion/symbol.svg?raw";
-import codeMarkup from "../../../assets/brand/motion/code.svg?raw";
+import lpMarkup from "../../assets/brand/motion/lp.svg?raw";
+import symbolMarkup from "../../assets/brand/motion/symbol.svg?raw";
+import codeMarkup from "../../assets/brand/motion/code.svg?raw";
 
 const svgNamespace = "http://www.w3.org/2000/svg";
 const numberPattern = /[-+]?(?:\d*\.)?\d+(?:e[-+]?\d+)?/gi;

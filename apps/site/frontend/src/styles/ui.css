@@ -1,0 +1,147 @@
+.site-header-frame,
+.public-site .home-featured-project.ui-card,
+.public-site .home-process-card.ui-card,
+.public-site .home-contact-card,
+.public-site .home-process-dialog {
+  border: var(--site-header-border-width) solid var(--site-header-border-color);
+  border-radius: var(--site-radius-card);
+  background: var(--site-header-surface);
+  box-shadow: var(--site-header-shadow);
+  backdrop-filter: blur(var(--site-space-4));
+}
+.site-header-frame::before,
+.home-featured-project::before,
+.home-process-card::before,
+.home-contact-card::before,
+.portfolio-theme .ui-button:not([data-variant="tertiary"])::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--site-header-border-width));
+  padding: var(--site-header-border-width);
+  border-radius: inherit;
+  background: var(--site-header-border-lighting);
+  mask:
+    linear-gradient(var(--site-base-white) 0 0) content-box,
+    linear-gradient(var(--site-base-white) 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.home-featured-project,
+.home-process-card {
+  position: relative;
+}
+
+/* Public actions share the Header's glass finish; icon controls stay minimal. */
+.portfolio-theme .ui-button {
+  --site-button-glass-surface: color-mix(in srgb, var(--site-surface) 45%, transparent);
+  --site-button-glass-reflection: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--site-header-border-highlight) 20%, transparent),
+    transparent 48%
+  );
+  --site-button-glass-light: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--site-header-border-highlight) 12%, transparent),
+    transparent 45%,
+    color-mix(in srgb, var(--site-base-night) 5%, transparent)
+  );
+  --site-button-glass-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--site-header-border-highlight) 30%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--site-base-night) 6%, transparent),
+    0 2px 6px var(--site-shadow-color);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--site-space-2);
+  min-height: calc(var(--site-control-md) - var(--site-space-1));
+  padding: var(--site-space-2) var(--site-space-3);
+  border: var(--site-border-width) solid var(--site-header-border-color);
+  border-radius: var(--site-radius-control);
+  background:
+    var(--site-button-glass-reflection),
+    var(--site-button-glass-light),
+    var(--site-button-glass-surface);
+  box-shadow: var(--site-button-glass-shadow);
+  backdrop-filter: blur(var(--site-space-4));
+  color: var(--site-text);
+  font-size: var(--site-text-sm);
+  line-height: var(--site-leading-heading);
+  font-weight: var(--site-weight-medium);
+  text-align: center;
+  text-decoration: none;
+}
+.portfolio-theme .ui-button:not([data-variant="tertiary"])::before {
+  inset: calc(-1 * var(--site-border-width));
+  padding: var(--site-border-width);
+}
+.portfolio-theme .ui-button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--site-surface) 60%, transparent);
+  border-color: var(--site-header-border-highlight);
+}
+.portfolio-theme .ui-button:active:not(:disabled) {
+  box-shadow: inset 0 0 0 var(--site-border-width) var(--site-header-border-color);
+}
+.portfolio-theme .ui-button[data-variant="primary"] {
+  border-color: var(--site-header-border-highlight);
+  color: var(--site-heading);
+  font-weight: var(--site-weight-semibold);
+}
+.portfolio-theme .ui-button[data-variant="tertiary"] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  color: var(--site-button-primary);
+}
+.portfolio-theme .ui-button[data-variant="tertiary"]:hover:not(:disabled) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.portfolio-theme .ui-button[data-size="sm"] {
+  min-height: calc(var(--site-control-sm) - var(--site-space-1));
+  padding-inline: var(--site-space-2);
+  font-size: var(--site-text-xs);
+}
+.portfolio-theme .ui-button[data-size="lg"] {
+  min-height: calc(var(--site-control-lg) - var(--site-space-2));
+  padding-inline: var(--site-space-4);
+  font-size: var(--site-text-sm);
+}
+.portfolio-theme .ui-card {
+  min-width: 0;
+  border: var(--site-border-width) solid var(--site-border);
+  border-radius: var(--site-radius-card);
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow);
+}
+.portfolio-theme .ui-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--site-space-1) var(--site-space-3);
+  border: var(--site-border-width) solid var(--site-border);
+  border-radius: var(--site-radius-pill);
+  background: var(--site-surface-soft);
+  color: var(--site-muted);
+  font-size: var(--site-text-xs);
+}
+.portfolio-theme .ui-spinner {
+  width: var(--site-space-4);
+  height: var(--site-space-4);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--site-radius-pill);
+  animation: site-spin var(--site-duration-loading) linear infinite;
+}
+@keyframes site-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (width < 48rem) {
+  .public-site .ui-button[data-size] {
+    min-height: var(--site-control-md);
+  }
+}

@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { DarkVeil } from "../backgrounds/DarkVeil";
-import type { DarkVeilProps } from "../backgrounds/DarkVeil";
+import { DarkVeil } from "../../../components/backgrounds/DarkVeil";
+import type { DarkVeilProps } from "../../../components/backgrounds/DarkVeil";
 
 gsap.registerPlugin(ScrollTrigger);
 

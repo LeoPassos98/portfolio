@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowIcon, Button } from "../../../components/ui/PortfolioUI";
+import { ArrowIcon, Button } from "../../../../components/ui/PortfolioUI";
 
 const discoveryQuestions = [
   {

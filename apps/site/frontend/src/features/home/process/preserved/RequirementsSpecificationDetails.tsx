@@ -1,9 +1,9 @@
 import { useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowIcon, Button } from "../../../components/ui/PortfolioUI";
-import { RequirementsIcon } from "./RequirementsIcon";
-import type { RequirementsIconKind } from "./RequirementsIcon";
+import { ArrowIcon, Button } from "../../../../components/ui/PortfolioUI";
+import { RequirementsIcon } from "../RequirementsIcon";
+import type { RequirementsIconKind } from "../RequirementsIcon";
 
 // This selection follows the seven needs examined in Análise. RF/RNF identifiers
 // belong to the official Notion specification; the wording here is a summary.

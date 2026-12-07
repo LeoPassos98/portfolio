@@ -2,12 +2,8 @@ import { useEffect } from "react";
 import { ActionLink, ArrowIcon } from "../../../components/ui/PortfolioUI";
 import { PublicLayout } from "../../../components/layout/PublicLayout";
 import { osLoginUrl } from "../../../shared/lib/osLinks";
-import loginScreenshot from "../../../assets/projects/sistema-os/login-demo-desktop.webp";
-import dashboardScreenshot from "../../../assets/projects/sistema-os/dashboard-desktop.webp";
-import ordersScreenshot from "../../../assets/projects/sistema-os/ordens-servico-desktop.webp";
-import orderHistoryScreenshot from "../../../assets/projects/sistema-os/ordem-historico-desktop.webp";
-import clientsScreenshot from "../../../assets/projects/sistema-os/clientes-desktop.webp";
-import mobileClientsScreenshot from "../../../assets/projects/sistema-os/clientes-mobile.webp";
+import { projectScreens, projectChallenges, projectCapabilities } from "../data/serviceOrderProject";
+import { ProjectScreenshot } from "../components/ProjectScreenshot";
 
 function ProjectHero() {
   return (
@@ -82,108 +78,6 @@ function ProjectHero() {
   );
 }
 
-type ProjectScreen = {
-  image: string;
-  title: string;
-  alt: string;
-  description: string;
-  width: number;
-  height: number;
-};
-
-const projectScreens = {
-  mobile: {
-    image: mobileClientsScreenshot,
-    title: "Clientes no celular",
-    alt: "Consulta de clientes em um celular, com busca, filtro de status e cartões de clientes fictícios.",
-    description: "A consulta de clientes se adapta a cartões em telas menores.",
-    width: 390,
-    height: 844,
-  },
-  login: {
-    image: loginScreenshot,
-    title: "Login e acesso DEMO",
-    alt: "Login ao lado do gerador DEMO, com opções de dados de exemplo e ambiente vazio.",
-    description: "Login e geração de acesso temporário na mesma página.",
-    width: 1440,
-    height: 900,
-  },
-  history: {
-    image: orderHistoryScreenshot,
-    title: "Detalhes e histórico",
-    alt: "Serviço concluído com resumo operacional e versão anterior preservada, incluindo autor e responsável.",
-    description: "O histórico apresenta uma versão anterior da ordem de serviço.",
-    width: 1440,
-    height: 900,
-  },
-  dashboard: {
-    image: dashboardScreenshot,
-    title: "Visão operacional",
-    alt: "Dashboard da DEMO com indicadores de clientes, funcionários, ordens em aberto e desempenho.",
-    description: "Situação atual da operação e desempenho do período selecionado.",
-    width: 1440,
-    height: 900,
-  },
-  orders: {
-    image: ordersScreenshot,
-    title: "Ordens de serviço",
-    alt: "Listagem de ordens com cliente, status, responsável, data, valor, filtros e paginação.",
-    description: "Busca e filtros de status, responsável e período na listagem.",
-    width: 1440,
-    height: 900,
-  },
-  clients: {
-    image: clientsScreenshot,
-    title: "Gerenciamento de clientes",
-    alt: "Tabela de clientes fictícios ativos, com contatos, busca e acesso ao cadastro.",
-    description: "Clientes, contatos e situação cadastral reunidos em uma consulta.",
-    width: 1440,
-    height: 900,
-  },
-} satisfies Record<string, ProjectScreen>;
-
-function ProjectScreenshot({ screen }: { screen: ProjectScreen }) {
-  const portrait = screen.height > screen.width;
-
-  return (
-    <a
-      href={screen.image}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Ampliar imagem: ${screen.title} (nova aba)`}
-      className="group block overflow-hidden rounded-2xl border border-border bg-background hover:border-primary focus-visible:outline-offset-[-4px]"
-    >
-      <figure
-        className={
-          portrait
-            ? "grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 p-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6 sm:p-6"
-            : undefined
-        }
-      >
-        <img
-          src={screen.image}
-          alt={screen.alt}
-          width={screen.width}
-          height={screen.height}
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full"
-        />
-        <figcaption className={portrait ? "min-w-0" : "p-5"}>
-          <p className="text-heading font-semibold">{screen.title}</p>
-          <p className="text-foreground mt-2 text-sm leading-6">
-            {screen.description}
-          </p>
-          <span className="text-primary mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold group-hover:underline">
-            Ampliar imagem
-            <span aria-hidden="true">↗</span>
-          </span>
-        </figcaption>
-      </figure>
-    </a>
-  );
-}
-
 function ProjectOverview() {
   return (
     <section aria-labelledby="project-context-title">
@@ -229,65 +123,7 @@ function ProjectOverview() {
 }
 
 function ProjectChallenges() {
-  const challenges = [
-    {
-      id: "experiencia-do-usuario",
-      title: "Experiência do usuário",
-      problem:
-        "Oferecer funcionalidades administrativas sem tornar os fluxos de navegação e operação desnecessariamente complexos.",
-      decision:
-        "Organizar as telas por responsabilidades, apresentar ações conforme as permissões e utilizar feedbacks claros para orientar o usuário.",
-      example:
-        "Na consulta de clientes, busca e filtro de status permanecem visíveis no celular, enquanto os registros são apresentados em cartões.",
-      screen: projectScreens.mobile,
-    },
-    {
-      id: "seguranca-e-controle-de-acesso",
-      title: "Segurança e controle de acesso",
-      problem:
-        "Permitir que funcionários e administradores utilizem o mesmo sistema, respeitando diferentes níveis de permissão.",
-      decision:
-        "Implementar autenticação por sessões persistidas no PostgreSQL, proteção CSRF e autorização no backend, utilizando o NestJS.",
-      reasoning:
-        "O acesso precisa poder ser encerrado quando uma conta é inativada ou muda de perfil. A persistência das sessões permite revogá-las no servidor. A API também verifica o perfil nas operações restritas: ocultar uma ação na interface não basta para impedir uma requisição sem permissão.",
-      references: [
-        {
-          label: "Sessões no PostgreSQL",
-          path: "auth/session/session-store.service.ts",
-        },
-        {
-          label: "Proteção CSRF",
-          path: "auth/guards/csrf.guard.ts",
-        },
-        {
-          label: "Autorização por perfil",
-          path: "auth/guards/role.guard.ts",
-        },
-      ],
-    },
-    {
-      id: "demonstracao-segura",
-      title: "Demonstração segura",
-      problem:
-        "Permitir que visitantes experimentem funcionalidades reais sem interferir nos ambientes de outros usuários.",
-      decision:
-        "Criar ambientes demonstrativos isolados e temporários, com dados de exemplo ou vazios, expiração e limites de utilização.",
-      reasoning:
-        "Para permitir alterações reais durante o teste, cada acesso DEMO recebe seu próprio ambiente. O backend identifica esse ambiente pela conta autenticada e restringe as consultas e alterações a ele. Assim, o visitante pode explorar cadastros e ordens sem acessar os registros de outra demonstração; a expiração e os limites controlam o uso dos recursos.",
-      example:
-        "A geração de acesso DEMO foi integrada à página de login, permitindo experimentar o sistema sem criar um segundo fluxo de autenticação.",
-      screen: projectScreens.login,
-    },
-    {
-      id: "historico-e-integridade",
-      title: "Histórico e integridade",
-      problem:
-        "Preservar a rastreabilidade das alterações realizadas nas ordens de serviço.",
-      decision:
-        "Implementar histórico de versões por snapshots, regras de transição de estados e validações de integridade no banco de dados.",
-      screen: projectScreens.history,
-    },
-  ];
+
 
   return (
     <section
@@ -308,7 +144,7 @@ function ProjectChallenges() {
         </p>
 
         <div className="mt-10 divide-y divide-border">
-          {challenges.map((challenge, index) => (
+          {projectChallenges.map((challenge, index) => (
             <article
               key={challenge.id}
               id={challenge.id}
@@ -399,13 +235,7 @@ function ProjectChallenges() {
 }
 
 function ProjectResult() {
-  const capabilities = [
-    "Clientes, funcionários e ordens de serviço reunidos para consultar as informações operacionais em um só lugar.",
-    "Dashboards, busca e filtros para localizar registros e acompanhar a situação dos serviços.",
-    "Perfis e permissões para separar ações administrativas das atividades dos funcionários, com controle na API.",
-    "Histórico de versões para consultar o estado anterior de uma ordem e identificar o autor da alteração.",
-    "DEMO isolada para experimentar o produto com dados fictícios ou começar com um ambiente vazio.",
-  ];
+
 
   return (
     <section id="resultado" aria-labelledby="project-result-title">
@@ -423,7 +253,7 @@ function ProjectResult() {
               simulado:
             </p>
             <ul className="text-foreground mt-6 space-y-3">
-              {capabilities.map((capability) => (
+              {projectCapabilities.map((capability) => (
                 <li key={capability} className="flex gap-3 leading-7">
                   <span aria-hidden="true" className="text-primary font-bold">
                     ✓

@@ -1,0 +1,35 @@
+.projects-page {
+  padding-block: var(--site-space-7) var(--site-space-8);
+}
+.projects-page-heading {
+  max-width: var(--site-width-reading);
+  margin-block: var(--site-space-7);
+}
+.public-site .projects-page-heading h1 {
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  line-height: 1.1;
+}
+.projects-page-list {
+  display: grid;
+  gap: var(--site-space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.projects-page-list > li {
+  min-width: 0;
+}
+.home-featured-preview {
+  border-radius: 0 0 var(--site-radius-card) var(--site-radius-card);
+  background: color-mix(in srgb, var(--site-info-bg) 40%, transparent);
+}
+/* Crop the capture's 15 px scrollbar while preserving the original asset. */
+.home-featured-screenshot img {
+  width: calc(100% * 1440 / 1425);
+  max-width: none;
+}
+@media (width >= 64rem) {
+  .home-featured-preview {
+    border-radius: 0 var(--site-radius-card) var(--site-radius-card) 0;
+  }
+}

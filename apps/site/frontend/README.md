@@ -6,6 +6,31 @@ Publicado em `https://leonardopassos.com`, o site contém a Home em `/`, o catá
 
 O catálogo fica em `/projetos/` e é o destino de “Voltar aos projetos” no estudo de caso. A página começa com o Sistema OS e reutiliza `ServiceOrderProjectCard.tsx`, o mesmo card destacado na Home, preservando captura, descrição, tecnologias e URL configurada para testar a aplicação. Os próximos projetos devem ser acrescentados à lista de `ProjectsPage.tsx`.
 
+## Organização por funcionalidade
+
+`src/features/home/` reúne a Home, Contato, processo de trabalho, logo e integração do fundo. `src/features/projects/` contém catálogo, card e estudo de caso. A Home reutiliza o card de Projetos; Projetos não depende da Home.
+
+`src/components/` mantém layout, primitivas e renderizador de fundo reutilizáveis. O layout recebe o fundo por composição e não importa features. `src/shared/lib/` mantém os links externos e o motor de SVG usado pela Home e pelo editor. Tokens e fundamentos globais permanecem em `src/styles/`.
+
+| Alteração | Local principal |
+| --- | --- |
+| Composição, Hero e Sobre mim | `src/features/home/HomePage.tsx` |
+| Altura e alinhamento das seções | `src/features/home/home.css` |
+| Contato, cópia de e-mail e aviso | `src/features/home/sections/ContactSection.tsx` e `contact.css` |
+| Conteúdo dos quatro modais | `src/features/home/process/ProcessPanels.tsx` |
+| Títulos e identificação das etapas | `src/features/home/process/processSteps.ts` |
+| Abertura, foco e fechamento dos modais | `src/features/home/process/ProcessDialog.tsx` |
+| Cards, diagramas e aparência dos modais | `src/features/home/process/process.css` |
+| Raio, tempo e suspensão do ímã | `src/features/home/motion/sectionSnap.ts` |
+| Posição e visibilidade do logo | `src/features/home/motion/homeSectionLayout.ts` e `logoScrollState.ts` |
+| Cor, intensidade e movimento do fundo | `src/features/home/background/background.css` |
+| Execução e descarte do WebGL | `src/components/backgrounds/darkVeilRenderer.ts` |
+| Dados e capturas do estudo de caso | `src/features/projects/data/serviceOrderProject.ts` |
+
+Os três componentes em `src/features/home/process/preserved/` mantêm o conteúdo antigo de requisitos fora da navegação. Seu CSS exclusivo não é importado pela entrada pública. Os estilos ativos continuam em `process.css`.
+
+O [plano da reorganização](../../../docs/site-modularization-plan.md) registra etapas, validações e checkpoints locais de reversão.
+
 ## Executar localmente
 
 A partir da raiz do repositório:
@@ -23,7 +48,7 @@ Sem `VITE_OS_URL`, o site usa `https://os.leonardopassos.com`. A variável é p�
 
 ## Base visual aprovada
 
-A Home e o estudo de caso usam a identidade aprovada no Design Lab. Cores, temas, tipografia, dimensões e movimento estão centralizados em `src/styles/tokens.css`; componentes usam referências semânticas, sem cores literais. `src/styles/site.css` organiza a apresentação e `src/components/ui/PortfolioUI.tsx` reúne ações, cards e badges reutilizáveis. A paleta padrão do Tailwind fica desativada.
+A Home e o estudo de caso usam a identidade aprovada no Design Lab. Cores, temas, tipografia, dimensões e movimento estão centralizados em `src/styles/tokens.css`; componentes usam referências semânticas, sem cores literais. `src/styles/site.css` importa os fundamentos globais e os estilos de cada funcionalidade e `src/components/ui/PortfolioUI.tsx` reúne ações, cards e badges reutilizáveis. A paleta padrão do Tailwind fica desativada.
 
 O botão Claro/Escuro altera o tema imediatamente e salva a preferência em `localStorage` (`portfolio-theme`). Sem preferência salva, o site segue o tema inicial do sistema. Foco visível, skip link e acesso ao contato estão disponíveis nos dois temas.
 
@@ -37,7 +62,7 @@ A Home usa um único logo em uma camada fixa no fundo, com GSAP/MorphSVG e Scrol
 
 A Home usa o [Dark Veil do React Bits](https://reactbits.dev/backgrounds/dark-veil), adaptado em `src/components/backgrounds/`. O renderer utiliza WebGL 2 nativo, sem dependência adicional. Os shaders e o componente preservam a atribuição à fonte; a licença MIT + Commons Clause está em `react-bits.LICENSE`. O fundo ocupa toda a janela, inclusive atrás do Header e nas laterais, enquanto o conteúdo mantém sua largura máxima.
 
-`HomeAmbientBackground.tsx` compartilha a configuração entre os temas e lê as variáveis `--home-veil-*` de `site.css`: cor, velocidade, escala, rotação, fluxo, deformação, brilho, reflexo, luz difusa, granulação, qualidade e força do mouse. O tema claro usa o mesmo véu com composição própria para fundo claro e um multiplicador global de intensidade de 1, assim como o escuro. Não existem trajetórias ou shaders separados por tema. Recarregue a página após alterar os parâmetros CSS.
+`HomeAmbientBackground.tsx` compartilha a configuração entre os temas e lê as variáveis `--home-veil-*` de `src/features/home/background/background.css`: cor, velocidade, escala, rotação, fluxo, deformação, brilho, reflexo, luz difusa, granulação, qualidade e força do mouse. O tema claro usa o mesmo véu com composição própria para fundo claro e um multiplicador global de intensidade de 1, assim como o escuro. Não existem trajetórias ou shaders separados por tema. Recarregue a página após alterar os parâmetros CSS.
 
 O mouse de ponteiros precisos deforma o véu suavemente. Toques não dirigem o efeito nem bloqueiam a rolagem. O GSAP/ScrollTrigger existente controla um valor de progresso lido pelo shader; `--home-veil-scroll-strength` e `--home-veil-scroll-smoothing` ajustam a reação à rolagem. A animação do logo permanece independente. Movimento reduzido mantém o véu estático e desativa a reação ao mouse e à rolagem; a preferência é acompanhada durante a sessão.
 

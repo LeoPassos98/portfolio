@@ -1,0 +1,48 @@
+.public-site--home {
+  isolation: isolate;
+  /* One Dark Veil configuration for both themes; only overall strength changes. */
+  --home-veil-color: var(--site-brand-purple);
+  --home-veil-speed: 0.35;
+  --home-veil-scale: 1.25;
+  /* Horizontal position and automatic drift, as percentages of viewport width. */
+  --home-veil-position-x: 10;
+  --home-veil-drift-x: 6;
+  --home-veil-rotation: -12;
+  --home-veil-flow: 0.8;
+  --home-veil-warp: 0.15;
+  --home-veil-brightness: 0.55;
+  --home-veil-light-contrast: 2.2;
+  --home-veil-sheen: 0.12;
+  --home-veil-glow: 0.22;
+  --home-veil-grain: 0.015;
+  --home-veil-quality: 0.4;
+  --home-veil-mouse-strength: 0.35;
+  --home-veil-opacity: 0.55;
+  --home-veil-theme-strength: 1;
+  --home-veil-scroll-strength: 0.7;
+  --home-veil-scroll-smoothing: 0.8;
+}
+.public-site--home[data-theme="dark"] {
+  --home-veil-theme-strength: 1;
+}
+.home-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* A static alternative remains visible until WebGL draws its first frame. */
+.home-ambient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../../../assets/ambient/blue-light.png"), url("../../../assets/ambient/purple-light.png");
+  background-repeat: no-repeat;
+  background-size: 78% 76%, 78% 76%;
+  background-position: 0% 10%, 100% 90%;
+  opacity: calc(var(--home-veil-theme-strength) * 0.3);
+}
+.home-ambient:has(.dark-veil-canvas[data-ready="true"])::before {
+  visibility: hidden;
+}

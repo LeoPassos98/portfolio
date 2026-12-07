@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Link, useLocation } from "react-router";
+import { Link } from "react-router";
 import colorLogo from "../../assets/brand/logo_name.svg";
 import whiteLogo from "../../assets/brand/logo_name_all_white.svg";
 import colorSymbol from "../../assets/brand/logo_symbol.svg";
 import whiteSymbol from "../../assets/brand/logo_symbol_all_white.svg";
 import { ActionLink, ArrowIcon, Button } from "../ui/PortfolioUI";
-import { HomeAmbientBackground } from "./HomeAmbientBackground";
 
 type Theme = "light" | "dark";
 const themeKey = "portfolio-theme";
@@ -136,12 +135,17 @@ function PublicFooter() {
   );
 }
 
-function PublicLayout({ children, headerContactHref = "/#contato" }: {
+function PublicLayout({
+  children,
+  headerContactHref = "/#contato",
+  className = "",
+  renderBackground,
+}: {
   children: ReactNode;
   headerContactHref?: string;
+  className?: string;
+  renderBackground?: (theme: Theme) => ReactNode;
 }) {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
   useEffect(() => {
@@ -154,11 +158,11 @@ function PublicLayout({ children, headerContactHref = "/#contato" }: {
 
   return (
     <div
-      className={`portfolio-theme public-site${isHome ? " public-site--home" : ""}`}
+      className={`portfolio-theme public-site ${className}`.trim()}
       data-theme={theme}
       id="portfolio-top"
     >
-      {isHome && <HomeAmbientBackground theme={theme} />}
+      {renderBackground?.(theme)}
       <a href="#conteudo" className="site-skip">
         Pular para o conteúdo
       </a>

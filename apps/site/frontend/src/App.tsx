@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
-import { HomePage } from './features/public/pages/HomePage'
-import { ProjectsPage } from './features/public/pages/ProjectsPage'
-import { ServiceOrderProjectPage } from './features/public/pages/ServiceOrderProjectPage'
+import { HomePage } from './features/home/HomePage'
+import { ProjectsPage } from './features/projects/pages/ProjectsPage'
+import { ServiceOrderProjectPage } from './features/projects/pages/ServiceOrderProjectPage'
 
 function App() {
   return (

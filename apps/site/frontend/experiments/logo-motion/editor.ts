@@ -2,7 +2,7 @@ import "@fontsource-variable/ibm-plex-sans/wght.css";
 import "./editor.css";
 import { gsap } from "gsap";
 import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
-import { appendLogoPose, prepareLogo } from "../../src/features/public/lib/logoMotion";
+import { appendLogoPose, prepareLogo } from "../../src/shared/lib/logoMotion";
 
 gsap.registerPlugin(MorphSVGPlugin);
 

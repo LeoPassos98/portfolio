@@ -17,11 +17,14 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Configuração e entrada  | Metadados, inicialização, rotas, providers, build e publicação do frontend        | 14 |
 | Infraestrutura HTTP     | Cliente Axios local ao Sistema OS, ambiente e CSRF em memória                           | 1 |
 | Infraestrutura de dados | QueryClient local ao Sistema OS para cache e coordenação de server state                | 1 |
-| Estilos e tema          | Estilos globais, tokens visuais e geração de texturas                              | 6 |
-| Componentes UI          | Elementos reutilizáveis da interface                                              | 10 |
+| Estilos e tema | Tokens, fundamentos globais e geração de texturas | 8 |
+| Componentes UI | Primitivas visuais independentes das funcionalidades | 8 |
 | Componentes de feedback | Comunicação de estados, confirmações e proteção de alterações pendentes           | 8 |
-| Layouts                 | Estruturas compartilhadas de páginas                                              | 5 |
-| Área pública            | Portfólio profissional e apresentação pública dos projetos                        | 11 |
+| Layouts | Estruturas compartilhadas de páginas | 4 |
+| Home e processo de trabalho | Composição, Contato e modais de Como construo | 15 |
+| Projetos públicos | Catálogo, card, estudo de caso e capturas | 6 |
+| Animação e encaixe da Home | Motor do logo, medições, interpolação e ímã | 5 |
+| Fundo animado da Home | Integração, configuração e renderização do Dark Veil | 6 |
 | Experimentos locais do site | Editor independente para explorar as posições e o movimento do logo          | 3 |
 | Ambiente DEMO           | Geração pública de credenciais temporárias e continuação explícita para o login   | 3 |
 | Autenticação            | Sessão real, login, primeiro acesso, contrato HTTP, validação e proteção de rotas | 12 |
@@ -32,7 +35,7 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Meu perfil              | Autoatendimento de dados pessoais e senha para qualquer usuário autenticado       | 5 |
 | Navegação entre aplicações | Links externos configuráveis entre portfólio e Sistema OS | 2 |
 
-Total: **118 arquivos relevantes**, contados uma vez por pacote e família.
+Total: **138 arquivos relevantes**, contados uma vez por pacote e família.
 
 ## Sumário
 
@@ -43,7 +46,10 @@ Total: **118 arquivos relevantes**, contados uma vez por pacote e família.
 - [Componentes UI](#componentes-ui)
 - [Componentes de feedback](#componentes-de-feedback)
 - [Layouts](#layouts)
-- [Área pública](#área-pública)
+- [Home e processo de trabalho](#home-e-processo-de-trabalho)
+- [Projetos públicos](#projetos-públicos)
+- [Animação e encaixe da Home](#animação-e-encaixe-da-home)
+- [Fundo animado da Home](#fundo-animado-da-home)
 - [Experimentos locais do site](#experimentos-locais-do-site)
 - [Ambiente DEMO](#ambiente-demo)
 - [Autenticação](#autenticação)
@@ -107,26 +113,28 @@ Diretórios: `apps/sistema-os/frontend/src/shared/lib/query/`
 
 ## Estilos e tema
 
-Centraliza os estilos globais e os tokens visuais utilizados pela interface.
+Centraliza tokens, fundamentos globais e o gerador da alternativa estática. Os estilos específicos aparecem nas famílias funcionais abaixo.
 
-Diretórios: `apps/site/frontend/src/`, `apps/site/frontend/src/styles/`, `apps/site/frontend/src/components/backgrounds/`, `apps/site/frontend/scripts/`, `apps/sistema-os/frontend/src/`
+Diretórios: `apps/site/frontend/src/styles/`, `apps/site/frontend/src/`, `apps/site/frontend/scripts/` e `apps/sistema-os/frontend/src/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
 | 1 | `apps/site/frontend/src/index.css` | Importa a fundação visual e os estilos públicos; mapeia utilitários semânticos e desativa a paleta padrão do Tailwind. |
 | 2 | `apps/sistema-os/frontend/src/index.css` | Importa o Tailwind CSS, define tokens de tipografia, raio e cores e mantém as animações discretas de entrada, saída e progresso das notificações, com redução de movimento para as transições. |
 | 3 | `apps/site/frontend/src/styles/tokens.css` | Fonte única dos tokens aprovados do site: cores por tema, tipografia, dimensões, espaçamento, raios, sombras e movimento. |
-| 4 | `apps/site/frontend/src/styles/site.css` | Estilos públicos e componentes UI: Header e rodapé compartilhados, catálogo, foco, tipografia, cards e ações. Define a composição responsiva do logo fixo e das seções, a configuração compartilhada do Dark Veil e sua alternativa estática, usando cores dos tokens. |
+| 4 | `apps/site/frontend/src/styles/site.css` | Entrada ordenada de CSS global e funcional, seguida da regra global de movimento reduzido. Não concentra implementações das seções. |
 | 5 | `apps/site/frontend/scripts/generate-ambient-textures.py` | Gera as duas texturas PNG transparentes usadas como alternativa estática ao Dark Veil. Usa cores dos tokens, gaussianas irregulares, suavização de faixas no alfa e Python padrão com sementes fixas. |
-| 6 | `apps/site/frontend/src/components/backgrounds/DarkVeil.css` | Dimensiona o contêiner e o canvas do Dark Veil sem interferir na composição do conteúdo. |
+| 6 | `apps/site/frontend/src/styles/base.css` | Tipografia, contêineres, links, foco e scrollbars públicos. |
+| 7 | `apps/site/frontend/src/styles/ui.css` | Primitivas de UI e acabamento de vidro compartilhado pelos componentes públicos. |
+| 8 | `apps/site/frontend/src/styles/layout.css` | Header, Footer, marca, skip link e controles compartilhados, incluindo variações responsivas. |
 
 ---
 
 ## Componentes UI
 
-Reúne elementos visuais básicos e reutilizáveis, independentes das regras de features específicas.
+Reúne primitivas visuais reutilizáveis, independentes das funcionalidades de cada aplicação.
 
-Diretórios: `apps/sistema-os/frontend/src/components/ui/`, `apps/site/frontend/src/components/ui/`, `apps/site/frontend/src/components/backgrounds/`
+Diretórios: `apps/site/frontend/src/components/ui/` e `apps/sistema-os/frontend/src/components/ui/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
@@ -138,8 +146,6 @@ Diretórios: `apps/sistema-os/frontend/src/components/ui/`, `apps/site/frontend/
 | 6 | `apps/sistema-os/frontend/src/components/ui/Textarea.tsx` | Campo de texto longo tipado com propriedades nativas. Padroniza dimensões, foco e estado inválido para descrições e observações. |
 | 7 | `apps/sistema-os/frontend/src/components/ui/SearchableSelect.tsx` | Combobox reutilizável sem dependências externas, com busca textual, seleção explícita e lista acessível. |
 | 8 | `apps/site/frontend/src/components/ui/PortfolioUI.tsx` | Ações por link/botão com variantes e tamanhos, loading nativo, cards, badges e seta compartilhados pelas páginas públicas. |
-| 9 | `apps/site/frontend/src/components/backgrounds/DarkVeil.tsx` | Renderer WebGL 2 adaptado do React Bits, com interação por mouse, progresso de rolagem, limites de resolução e quadros, pausa em aba oculta e preferência de movimento reduzido acompanhada durante a sessão. Mantém licença e atribuição no diretório. |
-| 10 | `apps/site/frontend/src/components/backgrounds/darkVeilShaders.ts` | Shaders do campo e da composição do Dark Veil, incluindo a deformação pelo ponteiro e o deslocamento controlado pela rolagem. |
 
 ---
 
@@ -164,9 +170,9 @@ Diretórios: `apps/sistema-os/frontend/src/components/feedback/`
 
 ## Layouts
 
-Define estruturas visuais compartilhadas por telas públicas, de autenticação e áreas internas.
+Estruturas compartilhadas de páginas. O layout público recebe a camada de fundo por composição, sem importar funcionalidades da Home.
 
-Diretórios: `apps/site/frontend/src/components/layout/`, `apps/sistema-os/frontend/src/features/auth/components/`, `apps/sistema-os/frontend/src/components/layout/`
+Diretórios: `apps/site/frontend/src/components/layout/` e `apps/sistema-os/frontend/src/components/layout/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
@@ -174,29 +180,82 @@ Diretórios: `apps/site/frontend/src/components/layout/`, `apps/sistema-os/front
 | 2 | `apps/sistema-os/frontend/src/features/auth/components/AuthLayout.tsx` | Centraliza autenticação e bootstrap, com marca apontando ao portfólio externo; permite ampliar apenas o login no desktop para acomodar o painel DEMO ao lado do formulário. |
 | 3 | `apps/sistema-os/frontend/src/components/layout/AppLayout.tsx` | Estrutura as telas internas com header, sidebar recolhível persistida e navegação filtrada pelo perfil da sessão. A identidade autenticada abre o mesmo menu de usuário no desktop e no mobile, com `Meu perfil`, separador e `Sair`, suporte a foco, teclado, Escape e clique externo. |
 | 4 | `apps/sistema-os/frontend/src/components/layout/AppBrand.tsx` | Marca OS com destinos internos via Router ou externos via href, conforme o contexto. |
-| 5 | `apps/site/frontend/src/components/layout/HomeAmbientBackground.tsx` | Integra o Dark Veil à Home, compartilha parâmetros CSS entre temas e fornece progresso de rolagem via GSAP/ScrollTrigger ao shader. Mantém as texturas como alternativa estática, respeita movimento reduzido e remove seus recursos ao desmontar. |
 
 ---
 
-## Área pública
+## Home e processo de trabalho
 
-Reúne o portfólio profissional público, separado das rotas de autenticação e da aplicação autenticada.
+Agrupa composição, Contato e Como construo. O diretório `process/preserved/` mantém conteúdo antigo sem import na navegação atual; seu CSS não é carregado pela entrada pública.
 
-Diretórios: `apps/site/frontend/src/features/public/pages/`, `apps/site/frontend/src/features/public/components/`, `apps/site/frontend/src/features/public/lib/`
+Diretórios: `apps/site/frontend/src/features/home/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/features/public/pages/HomePage.tsx` | Home com Hero em uma coluna centralizada: área do logo no topo, identificação e texto abaixo, sem botões, no desktop e no mobile. Um único logo fixo percorre LP → símbolo → </> → LP, com encaixes em Projetos, Como construo e Sobre mim e projeto destacado com captura real. “Como construo” usa quatro modais sequenciais com atividades e diagramas responsivos, seguidos de exemplo prático e resultado. Os modais aproveitam a largura de conteúdo no desktop e antecipam os diagramas no celular. O primeiro apenas avança, os intermediários combinam retorno por seta e avanço, e o último apenas retorna. “Sistema OS” nos exemplos é um link ao estudo de caso, com destaque em hover ou foco pelo teclado. |
-| 2 | `apps/site/frontend/src/features/public/pages/ServiceOrderProjectPage.tsx` | Estudo de caso autoral com contexto simulado, quatro desafios aprovados no Notion, fundamentação de sessões/autorização e isolamento DEMO apoiada no código, capacidades ligadas a usos práticos e limites da validação; mantém referências técnicas, seis capturas ampliáveis e CTAs configuráveis para o login DEMO. |
-| 3 | `apps/site/frontend/src/features/public/components/HomeScrollLogo.tsx` | Renderiza o único SVG em camada fixa da Home, dimensionado pela área central no topo do Hero, acima da identificação. Encolhe e se desloca até o encaixe compacto em Projetos. Exporta os marcadores vazios, alinha o início dos conteúdos seguintes à referência de Projetos, sincroniza poses e opacidade à rolagem e controla o encaixe suave com raio de 20% da altura da tela. Respeita movimento reduzido e modais abertos e reverte seus recursos ao desmontar. |
-| 4 | `apps/site/frontend/src/features/public/components/RequirementsDiscoveryDetails.tsx` | Conteúdo detalhado de Levantamento preservado fora da Home: pedido simulado, cinco perguntas expansíveis e sete necessidades em checklist. Recebe callback para continuar à Análise. |
-| 5 | `apps/site/frontend/src/features/public/components/RequirementsAnalysisDetails.tsx` | Conteúdo detalhado de Análise preservado fora da Home: exemplo guiado de controle de acesso, outras seis necessidades, regras, limites e referências oficiais; recebe callback para continuar à Especificação. |
-| 6 | `apps/site/frontend/src/features/public/components/RequirementsSpecificationDetails.tsx` | Conteúdo detalhado de Especificação preservado fora da Home: exemplo de controle de acesso, requisitos RF/RNF, critérios de aceitação e condições de qualidade/integridade; recebe callback para continuar à Validação. |
-| 7 | `apps/site/frontend/src/features/public/components/RequirementsIcon.tsx` | Ícones SVG decorativos usados nos quatro resumos de “Como construo” e nos conteúdos detalhados preservados: conversa, pergunta, prancheta, proteção, documento e marcação; seguem o traço fino e arredondado do Levantamento. |
-| 8 | `apps/site/frontend/src/features/public/components/ProcessDiagram.tsx` | Diagramas sem navegação para os quatro modais: pedido até escopo, responsabilidades técnicas, implementação com revisão humana e ciclo de validação. Usa listas ordenadas, legendas textuais e ícones/conexões SVG decorativos, com tokens e composição responsiva nos dois temas. |
-| 9 | `apps/site/frontend/src/features/public/lib/logoMotion.ts` | Motor compartilhado entre Home e editor: carrega os três SVGs locais, centraliza as áreas de desenho, isola IDs de gradientes e acrescenta transições das cinco peças e de suas cores à timeline. |
-| 10 | `apps/site/frontend/src/features/public/components/ServiceOrderProjectCard.tsx` | Card compartilhado do Sistema OS na Home e no catálogo: captura real com recorte visual da barra de rolagem, descrição, tecnologias e links ao estudo de caso e à aplicação. Ajusta o nível do título ao contexto da página. |
-| 11 | `apps/site/frontend/src/features/public/pages/ProjectsPage.tsx` | Catálogo público em /projetos/ com Header compartilhado, apresentação e lista de projetos. Inicialmente exibe o Sistema OS, sem placeholders; configura título da página, retorno à Home e acesso ao contato. |
+| 1 | `apps/site/frontend/src/features/home/HomePage.tsx` | Compõe as seções da Home e fornece sua camada de fundo ao layout; mantém a navegação inicial por hash. As seções curtas permanecem locais; processo, Contato e animação têm módulos próprios. |
+| 2 | `apps/site/frontend/src/features/home/process/preserved/RequirementsDiscoveryDetails.tsx` | Conteúdo detalhado de Levantamento preservado fora da Home: pedido simulado, cinco perguntas expansíveis e sete necessidades em checklist. Recebe callback para continuar à Análise. |
+| 3 | `apps/site/frontend/src/features/home/process/preserved/RequirementsAnalysisDetails.tsx` | Conteúdo detalhado de Análise preservado fora da Home: exemplo guiado de controle de acesso, outras seis necessidades, regras, limites e referências oficiais; recebe callback para continuar à Especificação. |
+| 4 | `apps/site/frontend/src/features/home/process/preserved/RequirementsSpecificationDetails.tsx` | Conteúdo detalhado de Especificação preservado fora da Home: exemplo de controle de acesso, requisitos RF/RNF, critérios de aceitação e condições de qualidade/integridade; recebe callback para continuar à Validação. |
+| 5 | `apps/site/frontend/src/features/home/process/RequirementsIcon.tsx` | Ícones SVG decorativos usados nos quatro resumos de “Como construo” e nos conteúdos detalhados preservados: conversa, pergunta, prancheta, proteção, documento e marcação; seguem o traço fino e arredondado do Levantamento. |
+| 6 | `apps/site/frontend/src/features/home/process/ProcessDiagram.tsx` | Diagramas sem navegação para os quatro modais: pedido até escopo, responsabilidades técnicas, implementação com revisão humana e ciclo de validação. Usa listas ordenadas, legendas textuais e ícones/conexões SVG decorativos, com tokens e composição responsiva nos dois temas. |
+| 7 | `apps/site/frontend/src/features/home/sections/ContactSection.tsx` | Canais diretos, perfis profissionais, ícones e cópia do e-mail com aviso acessível. |
+| 8 | `apps/site/frontend/src/features/home/process/processSteps.ts` | Metadados tipados de número, título, chamada e descrição acessível das quatro etapas. |
+| 9 | `apps/site/frontend/src/features/home/process/ProcessPanels.tsx` | Conteúdo aprovado dos quatro painéis e elementos comuns de atividades, exemplos, resultado e ações. |
+| 10 | `apps/site/frontend/src/features/home/process/WorkingPrinciplesSection.tsx` | Apresenta os quatro cards de processo e seleciona a etapa exibida no diálogo. |
+| 11 | `apps/site/frontend/src/features/home/process/ProcessDialog.tsx` | Diálogo nativo com fechamento, foco, bloqueio da página e navegação sequencial. |
+| 12 | `apps/site/frontend/src/features/home/home.css` | Hero, dimensões e alinhamento das seções e posicionamento da camada do logo. |
+| 13 | `apps/site/frontend/src/features/home/process/process.css` | Cards, diálogo, painéis, diagramas e navegação responsiva de Como construo. |
+| 14 | `apps/site/frontend/src/features/home/sections/contact.css` | Canais, perfis e balão de confirmação ou erro da cópia de e-mail. |
+| 15 | `apps/site/frontend/src/features/home/process/preserved/requirements.css` | Estilos exclusivos do conteúdo antigo de requisitos; preservados sem import na entrada pública. |
+
+---
+
+## Projetos públicos
+
+Catálogo, card reutilizado pela Home, estudo de caso e dados das capturas. O conteúdo aprovado permanece separado de sua apresentação.
+
+Diretórios: `apps/site/frontend/src/features/projects/`
+
+| Nº | Caminho completo | Responsabilidade |
+| ---: | --- | --- |
+| 1 | `apps/site/frontend/src/features/projects/pages/ServiceOrderProjectPage.tsx` | Estudo de caso autoral com contexto simulado, quatro desafios aprovados no Notion, fundamentação de sessões/autorização e isolamento DEMO apoiada no código, capacidades ligadas a usos práticos e limites da validação; mantém referências técnicas, seis capturas ampliáveis e CTAs configuráveis para o login DEMO. |
+| 2 | `apps/site/frontend/src/features/projects/components/ServiceOrderProjectCard.tsx` | Card compartilhado do Sistema OS na Home e no catálogo: captura real com recorte visual da barra de rolagem, descrição, tecnologias e links ao estudo de caso e à aplicação. Ajusta o nível do título ao contexto da página. |
+| 3 | `apps/site/frontend/src/features/projects/pages/ProjectsPage.tsx` | Catálogo público em /projetos/ com Header compartilhado, apresentação e lista de projetos. Inicialmente exibe o Sistema OS, sem placeholders; configura título da página, retorno à Home e acesso ao contato. |
+| 4 | `apps/site/frontend/src/features/projects/data/serviceOrderProject.ts` | Dados das capturas reais, desafios e capacidades do estudo de caso, sem alterar seu conteúdo. |
+| 5 | `apps/site/frontend/src/features/projects/components/ProjectScreenshot.tsx` | Apresenta e amplia capturas do estudo de caso, com composição adaptada à orientação. |
+| 6 | `apps/site/frontend/src/features/projects/projects.css` | Catálogo e composição visual do card compartilhado de projeto, incluindo recorte da captura. |
+
+---
+
+## Animação e encaixe da Home
+
+O controlador mantém uma única coordenação de rolagem. O motor de SVG compartilhado também é usado pelo editor local.
+
+Diretórios: `apps/site/frontend/src/features/home/motion/` e `apps/site/frontend/src/shared/lib/`
+
+| Nº | Caminho completo | Responsabilidade |
+| ---: | --- | --- |
+| 1 | `apps/site/frontend/src/features/home/motion/HomeScrollLogo.tsx` | Coordena um único SVG e ScrollTrigger com módulos de medição, interpolação e encaixe. Mantém poses, preferência de movimento e descarte; exporta os marcadores vazios das seções. |
+| 2 | `apps/site/frontend/src/shared/lib/logoMotion.ts` | Motor compartilhado entre Home e editor: carrega os três SVGs locais, centraliza as áreas de desenho, isola IDs de gradientes e acrescenta transições das cinco peças e de suas cores à timeline. |
+| 3 | `apps/site/frontend/src/features/home/motion/homeSectionLayout.ts` | Mede destinos e alinhamento das seções e posicionamento do logo no Hero. |
+| 4 | `apps/site/frontend/src/features/home/motion/logoScrollState.ts` | Calcula fase, transformação e opacidade sem acessar o DOM. |
+| 5 | `apps/site/frontend/src/features/home/motion/sectionSnap.ts` | Define raio e tempos do ímã e suspende o encaixe quando há diálogo aberto, sem criar outro controlador. |
+
+---
+
+## Fundo animado da Home
+
+Separa configuração e progresso específicos da Home do adaptador React, renderizador WebGL e shaders. A licença permanece no diretório de backgrounds.
+
+Diretórios: `apps/site/frontend/src/features/home/background/` e `apps/site/frontend/src/components/backgrounds/`
+
+| Nº | Caminho completo | Responsabilidade |
+| ---: | --- | --- |
+| 1 | `apps/site/frontend/src/features/home/background/HomeAmbientBackground.tsx` | Integra o Dark Veil à Home, lê parâmetros CSS compartilhados pelos temas e fornece progresso de rolagem via GSAP. É composto pela Home, sem dependência do layout global em features. |
+| 2 | `apps/site/frontend/src/components/backgrounds/DarkVeil.tsx` | Adaptador React: normaliza propriedades, monta o renderizador e encaminha atualizações e descarte, preservando o contrato visual do Dark Veil. |
+| 3 | `apps/site/frontend/src/components/backgrounds/darkVeilShaders.ts` | Shaders do campo e da composição do Dark Veil, incluindo a deformação pelo ponteiro e o deslocamento controlado pela rolagem. |
+| 4 | `apps/site/frontend/src/components/backgrounds/DarkVeil.css` | Dimensiona o contêiner e o canvas do Dark Veil sem interferir na composição do conteúdo. |
+| 5 | `apps/site/frontend/src/features/home/background/background.css` | Parâmetros compartilhados do Dark Veil, camada fixa e alternativa estática. |
+| 6 | `apps/site/frontend/src/components/backgrounds/darkVeilRenderer.ts` | Gerencia recursos WebGL, frames, eventos, resize, preferências de movimento e descarte do fundo, com interface update/dispose. |
 
 ---
 
