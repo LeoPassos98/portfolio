@@ -4,21 +4,26 @@ type AppBrandProps = {
   ariaLabel?: string
   compact?: boolean
   href?: string
+  symbolSize?: number
   to?: To
 }
 
-function AppBrand({ ariaLabel, compact = false, href, to }: AppBrandProps) {
+function AppBrand({ ariaLabel, compact = false, href, symbolSize = 32, to }: AppBrandProps) {
   const linkClasses = 'rounded-ui flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2'
   const content = (
     <>
-      <span
+      <img
+        src="/favicon.svg"
+        alt=""
         aria-hidden="true"
-        className="flex h-8 w-8 items-center justify-center rounded-ui border border-neutral-bg bg-surface"
-      >
-        <span className="h-3 w-3 rounded-sm bg-primary" />
-      </span>
+        width={symbolSize}
+        height={symbolSize}
+        className="shrink-0"
+      />
       {compact ? null : (
-        <span className="text-foreground text-lg font-bold">Sistema OS</span>
+        <span className="text-foreground whitespace-nowrap text-lg font-medium">
+          Sistema <span className="font-bold">OS</span>
+        </span>
       )}
     </>
   )

@@ -367,6 +367,12 @@ Infraestrutura: Vitest, aplicação NestJS real, Supertest, Prisma/`DatabaseServ
 
 Estas validações não correspondem a arquivos `.spec.ts`; registram evidências operacionais que complementam a cobertura automatizada.
 
+### Marca vetorial do Sistema OS
+
+O símbolo de ordem de serviço é compartilhado com o favicon em `apps/sistema-os/frontend/public/favicon.svg`. Em 18/12/2026, o login local foi conferido no Chrome a 1440, 390 e 320 px. O símbolo renderizou a 48 × 48 px e o link manteve destino ao portfólio, nome acessível e foco. O formulário e o painel DEMO ficaram visíveis sem rolagem horizontal. A conferência usou a tela pública com a API local e não chegou a gerar acesso ou autenticar.
+
+Lint e build do frontend OS passaram. Permanecem os avisos de dependência de hook em `SearchableSelect.tsx` e de bundle acima de 500 kB. Captura local em `/home/leonardo/.local/state/portfolio-os-logo-20261218/login-48-mobile.png`.
+
 ### Estudo de caso do Sistema OS — conteúdo e capturas reais
 
 Validação em 27/10/2026, sobre `973c35a`, de `apps/site/frontend/src/features/public/pages/ServiceOrderProjectPage.tsx`. A página apresenta contexto autoral simulado, abordagem, quatro desafios com problema e decisão, resultado funcional e acesso à demonstração. O conteúdo segue o [estudo de caso aprovado no Notion](https://app.notion.com/p/4061e6e3a46e8121819bec79b01ba1a9), consultado sem alterações; os problemas e decisões foram extraídos dessa fonte para comparação com a página no navegador. Não foram acrescentados clientes reais, resultados comerciais ou métricas de negócio.

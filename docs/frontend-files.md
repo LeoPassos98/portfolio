@@ -177,9 +177,9 @@ Diretórios: `apps/site/frontend/src/components/layout/` e `apps/sistema-os/fron
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
 | 1 | `apps/site/frontend/src/components/layout/PublicLayout.tsx` | Layout público com `PublicHeader` e `PublicFooter` únicos para Home, catálogo e estudo de caso. Header de 72 px com marca de 144 px, contato com chat e texto de 14 px e controle de tema; abaixo de 48 rem usa símbolo de 40 px, contato por ícone, altura aproximada de 50 px e margens laterais de 16 px. Cada página configura apenas `headerContactHref`. Rodapé compacto com símbolo branco, nome, identificação profissional, copyright e botão para o topo da própria página. Inclui `HomeAmbientBackground` somente na Home. Preserva tema persistente e skip link, sem variantes por rota para Header ou rodapé. |
-| 2 | `apps/sistema-os/frontend/src/features/auth/components/AuthLayout.tsx` | Centraliza autenticação e bootstrap, com marca apontando ao portfólio externo; permite ampliar apenas o login no desktop para acomodar o painel DEMO ao lado do formulário. |
+| 2 | `apps/sistema-os/frontend/src/features/auth/components/AuthLayout.tsx` | Centraliza autenticação e bootstrap. O login usa símbolo de 48 px e largura ampliada no desktop para acomodar o painel DEMO. A marca aponta ao portfólio. |
 | 3 | `apps/sistema-os/frontend/src/components/layout/AppLayout.tsx` | Estrutura as telas internas com header, sidebar recolhível persistida e navegação filtrada pelo perfil da sessão. A identidade autenticada abre o mesmo menu de usuário no desktop e no mobile, com `Meu perfil`, separador e `Sair`, suporte a foco, teclado, Escape e clique externo. |
-| 4 | `apps/sistema-os/frontend/src/components/layout/AppBrand.tsx` | Marca OS com destinos internos via Router ou externos via href, conforme o contexto. |
+| 4 | `apps/sistema-os/frontend/src/components/layout/AppBrand.tsx` | Marca Sistema OS com símbolo vetorial compartilhado com o favicon, nome tipográfico, tamanho configurável com padrão de 32 px e links internos ou externos. |
 
 ---
 
