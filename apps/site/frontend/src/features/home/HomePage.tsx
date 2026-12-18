@@ -1,10 +1,25 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PublicLayout } from "../../components/layout/PublicLayout";
+import { ActionLink, ArrowIcon, Button, Card } from "../../components/ui/PortfolioUI";
 import { HomeLogoSlot, HomeScrollLogo } from "./motion/HomeScrollLogo";
 import { WorkingPrinciplesSection } from "./process/WorkingPrinciplesSection";
 import { ContactSection } from "./sections/ContactSection";
 import { HomeAmbientBackground } from "./background/HomeAmbientBackground";
 import { ServiceOrderProjectCard } from "../projects/components/ServiceOrderProjectCard";
+
+const featuredProjects = [
+  { id: "sistema-os", Card: ServiceOrderProjectCard },
+  { id: "em-breve", Card: UpcomingProjectCard },
+];
+
+function UpcomingProjectCard() {
+  return (
+    <Card className="home-projects-placeholder">
+      <h3>Em breve</h3>
+      <p>O próximo projeto vai aparecer aqui.</p>
+    </Card>
+  );
+}
 
 function HeroSection() {
   return (
@@ -35,6 +50,9 @@ function HeroSection() {
 }
 
 function ProjectsSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const lastIndex = featuredProjects.length - 1;
+
   return (
     <section
       id="projetos"
@@ -53,7 +71,52 @@ function ProjectsSection() {
             </h2>
           </div>
 
-          <ServiceOrderProjectCard />
+          <div className="home-projects-slide">
+            <div id="home-featured-slide" className="home-projects-slides">
+              {featuredProjects.map(({ id, Card: FeaturedProject }, index) => (
+                <div key={id} className="home-projects-panel" inert={index !== activeIndex}>
+                  <FeaturedProject />
+                </div>
+              ))}
+            </div>
+            <div className="home-projects-controls">
+              <div className="home-projects-pagination" role="group" aria-label="Navegação dos projetos em destaque">
+                <Button
+                  size="sm"
+                  variant="tertiary"
+                  className="home-projects-arrow home-projects-arrow--previous"
+                  aria-label="Projeto anterior"
+                  aria-controls="home-featured-slide"
+                  disabled={activeIndex === 0}
+                  onClick={() => setActiveIndex((index) => Math.max(0, index - 1))}
+                >
+                  <ArrowIcon />
+                </Button>
+                <div className="home-projects-dots" aria-hidden="true">
+                  {featuredProjects.map(({ id }, index) => (
+                    <span key={id} data-active={index === activeIndex} />
+                  ))}
+                </div>
+                <span className="sr-only" role="status">
+                  Projeto {activeIndex + 1} de {featuredProjects.length}
+                </span>
+                <Button
+                  size="sm"
+                  variant="tertiary"
+                  className="home-projects-arrow"
+                  aria-label="Próximo projeto"
+                  aria-controls="home-featured-slide"
+                  disabled={activeIndex === lastIndex}
+                  onClick={() => setActiveIndex((index) => Math.min(lastIndex, index + 1))}
+                >
+                  <ArrowIcon />
+                </Button>
+              </div>
+              <ActionLink to="/projetos/" variant="primary" size="sm" className="home-projects-link">
+                Ver todos os projetos
+              </ActionLink>
+            </div>
+          </div>
         </div>
       </div>
     </section>

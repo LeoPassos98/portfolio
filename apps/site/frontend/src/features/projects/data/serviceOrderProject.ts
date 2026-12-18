@@ -12,6 +12,7 @@ export type ProjectScreen = {
   description: string;
   width: number;
   height: number;
+  cropRight?: number;
 };
 
 export const projectScreens = {
@@ -46,6 +47,7 @@ export const projectScreens = {
     description: "Situação atual da operação e desempenho do período selecionado.",
     width: 1440,
     height: 900,
+    cropRight: 15,
   },
   orders: {
     image: ordersScreenshot,
@@ -54,6 +56,7 @@ export const projectScreens = {
     description: "Busca e filtros de status, responsável e período na listagem.",
     width: 1440,
     height: 900,
+    cropRight: 15,
   },
   clients: {
     image: clientsScreenshot,
@@ -62,6 +65,7 @@ export const projectScreens = {
     description: "Clientes, contatos e situação cadastral reunidos em uma consulta.",
     width: 1440,
     height: 900,
+    cropRight: 15,
   },
 } satisfies Record<string, ProjectScreen>;
 
@@ -73,8 +77,8 @@ export const projectChallenges = [
       "Oferecer funcionalidades administrativas sem tornar os fluxos de navegação e operação desnecessariamente complexos.",
     decision:
       "Organizar as telas por responsabilidades, apresentar ações conforme as permissões e utilizar feedbacks claros para orientar o usuário.",
-    example:
-      "Na consulta de clientes, busca e filtro de status permanecem visíveis no celular, enquanto os registros são apresentados em cartões.",
+    evidence:
+      "A consulta de clientes mantém busca e filtro por status no celular, com os registros organizados em cartões.",
     screen: projectScreens.mobile,
   },
   {
@@ -84,6 +88,8 @@ export const projectChallenges = [
       "Permitir que funcionários e administradores utilizem o mesmo sistema, respeitando diferentes níveis de permissão.",
     decision:
       "Implementar autenticação por sessões persistidas no PostgreSQL, proteção CSRF e autorização no backend, utilizando o NestJS.",
+    evidence:
+      "Os testes verificam a revogação da sessão e o bloqueio de operações sem a permissão exigida.",
     reasoning:
       "O acesso precisa poder ser encerrado quando uma conta é inativada ou muda de perfil. A persistência das sessões permite revogá-las no servidor. A API também verifica o perfil nas operações restritas: ocultar uma ação na interface não basta para impedir uma requisição sem permissão.",
     references: [
@@ -108,6 +114,8 @@ export const projectChallenges = [
       "Permitir que visitantes experimentem funcionalidades reais sem interferir nos ambientes de outros usuários.",
     decision:
       "Criar ambientes demonstrativos isolados e temporários, com dados de exemplo ou vazios, expiração e limites de utilização.",
+    evidence:
+      "O login permite gerar a DEMO, e testes verificam que uma conta de demonstração não acessa registros de outra.",
     reasoning:
       "Para permitir alterações reais durante o teste, cada acesso DEMO recebe seu próprio ambiente. O backend identifica esse ambiente pela conta autenticada e restringe as consultas e alterações a ele. Assim, o visitante pode explorar cadastros e ordens sem acessar os registros de outra demonstração; a expiração e os limites controlam o uso dos recursos.",
     example:
@@ -121,14 +129,8 @@ export const projectChallenges = [
       "Preservar a rastreabilidade das alterações realizadas nas ordens de serviço.",
     decision:
       "Implementar histórico de versões por snapshots, regras de transição de estados e validações de integridade no banco de dados.",
+    evidence:
+      "A tela de detalhe permite consultar uma versão anterior da ordem e identificar o autor da alteração.",
     screen: projectScreens.history,
   },
-];
-
-export const projectCapabilities = [
-  "Clientes, funcionários e ordens de serviço reunidos para consultar as informações operacionais em um só lugar.",
-  "Dashboards, busca e filtros para localizar registros e acompanhar a situação dos serviços.",
-  "Perfis e permissões para separar ações administrativas das atividades dos funcionários, com controle na API.",
-  "Histórico de versões para consultar o estado anterior de uma ordem e identificar o autor da alteração.",
-  "DEMO isolada para experimentar o produto com dados fictícios ou começar com um ambiente vazio.",
 ];

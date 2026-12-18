@@ -3,6 +3,7 @@
 @import "ui.css";
 @import "layout.css";
 @import "../features/projects/projects.css";
+@import "../features/projects/service-order-case.css";
 @import "../features/home/home.css";
 @import "../features/home/background/background.css";
 @import "../features/home/process/process.css";

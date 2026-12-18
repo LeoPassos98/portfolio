@@ -22,7 +22,7 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Componentes de feedback | Comunicação de estados, confirmações e proteção de alterações pendentes           | 8 |
 | Layouts | Estruturas compartilhadas de páginas | 4 |
 | Home e processo de trabalho | Composição, Contato e modais de Como construo | 15 |
-| Projetos públicos | Catálogo, card, estudo de caso e capturas | 6 |
+| Projetos públicos | Catálogo, cards, estudo de caso e capturas | 8 |
 | Animação e encaixe da Home | Motor do logo, medições, interpolação e ímã | 5 |
 | Fundo animado da Home | Integração, configuração e renderização do Dark Veil | 6 |
 | Experimentos locais do site | Editor independente para explorar as posições e o movimento do logo          | 3 |
@@ -35,7 +35,7 @@ O mapa contém somente os arquivos atuais em `apps/`, sem imports entre frontend
 | Meu perfil              | Autoatendimento de dados pessoais e senha para qualquer usuário autenticado       | 5 |
 | Navegação entre aplicações | Links externos configuráveis entre portfólio e Sistema OS | 2 |
 
-Total: **138 arquivos relevantes**, contados uma vez por pacote e família.
+Total: **140 arquivos relevantes**, contados uma vez por pacote e família.
 
 ## Sumário
 
@@ -191,7 +191,7 @@ Diretórios: `apps/site/frontend/src/features/home/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/features/home/HomePage.tsx` | Compõe as seções da Home e fornece sua camada de fundo ao layout; mantém a navegação inicial por hash. As seções curtas permanecem locais; processo, Contato e animação têm módulos próprios. |
+| 1 | `apps/site/frontend/src/features/home/HomePage.tsx` | Compõe as seções da Home, fornece sua camada de fundo ao layout e mantém a navegação inicial por hash. Exibe um projeto em destaque por vez com setas, indicador da posição e link para o catálogo. |
 | 2 | `apps/site/frontend/src/features/home/process/preserved/RequirementsDiscoveryDetails.tsx` | Conteúdo detalhado de Levantamento preservado fora da Home: pedido simulado, cinco perguntas expansíveis e sete necessidades em checklist. Recebe callback para continuar à Análise. |
 | 3 | `apps/site/frontend/src/features/home/process/preserved/RequirementsAnalysisDetails.tsx` | Conteúdo detalhado de Análise preservado fora da Home: exemplo guiado de controle de acesso, outras seis necessidades, regras, limites e referências oficiais; recebe callback para continuar à Especificação. |
 | 4 | `apps/site/frontend/src/features/home/process/preserved/RequirementsSpecificationDetails.tsx` | Conteúdo detalhado de Especificação preservado fora da Home: exemplo de controle de acesso, requisitos RF/RNF, critérios de aceitação e condições de qualidade/integridade; recebe callback para continuar à Validação. |
@@ -211,18 +211,20 @@ Diretórios: `apps/site/frontend/src/features/home/`
 
 ## Projetos públicos
 
-Catálogo, card reutilizado pela Home, estudo de caso e dados das capturas. O conteúdo aprovado permanece separado de sua apresentação.
+Catálogo, cards de apresentação, estudo de caso e dados das capturas. O conteúdo aprovado permanece separado de sua apresentação.
 
 Diretórios: `apps/site/frontend/src/features/projects/`
 
 | Nº | Caminho completo | Responsabilidade |
 | ---: | --- | --- |
-| 1 | `apps/site/frontend/src/features/projects/pages/ServiceOrderProjectPage.tsx` | Estudo de caso autoral com contexto simulado, quatro desafios aprovados no Notion, fundamentação de sessões/autorização e isolamento DEMO apoiada no código, capacidades ligadas a usos práticos e limites da validação; mantém referências técnicas, seis capturas ampliáveis e CTAs configuráveis para o login DEMO. |
-| 2 | `apps/site/frontend/src/features/projects/components/ServiceOrderProjectCard.tsx` | Card compartilhado do Sistema OS na Home e no catálogo: captura real com recorte visual da barra de rolagem, descrição, tecnologias e links ao estudo de caso e à aplicação. Ajusta o nível do título ao contexto da página. |
-| 3 | `apps/site/frontend/src/features/projects/pages/ProjectsPage.tsx` | Catálogo público em /projetos/ com Header compartilhado, apresentação e lista de projetos. Inicialmente exibe o Sistema OS, sem placeholders; configura título da página, retorno à Home e acesso ao contato. |
-| 4 | `apps/site/frontend/src/features/projects/data/serviceOrderProject.ts` | Dados das capturas reais, desafios e capacidades do estudo de caso, sem alterar seu conteúdo. |
-| 5 | `apps/site/frontend/src/features/projects/components/ProjectScreenshot.tsx` | Apresenta e amplia capturas do estudo de caso, com composição adaptada à orientação. |
-| 6 | `apps/site/frontend/src/features/projects/projects.css` | Catálogo e composição visual do card compartilhado de projeto, incluindo recorte da captura. |
+| 1 | `apps/site/frontend/src/features/projects/pages/ServiceOrderProjectPage.tsx` | Estudo de caso com abertura do Sistema OS, contexto simulado, fluxo de atendimento, quatro decisões com evidências, resultado e acesso à demonstração. |
+| 2 | `apps/site/frontend/src/features/projects/components/ServiceOrderProjectCard.tsx` | Destaque do Sistema OS na Home com captura, descrição, tecnologias e links. |
+| 3 | `apps/site/frontend/src/features/projects/pages/ProjectsPage.tsx` | Catálogo público em /projetos/ com título próprio, introdução breve, projetos disponíveis e cartões estáticos para próximos projetos. |
+| 4 | `apps/site/frontend/src/features/projects/data/serviceOrderProject.ts` | Metadados das capturas e conteúdo dos desafios, incluindo evidências e referências técnicas. |
+| 5 | `apps/site/frontend/src/features/projects/components/ProjectScreenshot.tsx` | Apresenta as capturas e abre um diálogo na página com zoom, acesso ao original e retorno de foco. |
+| 6 | `apps/site/frontend/src/features/projects/projects.css` | Abertura, iluminação e grade do catálogo nos dois temas. Inclui a composição das prévias do catálogo e do destaque da Home. |
+| 7 | `apps/site/frontend/src/features/projects/components/ProjectCatalogCard.tsx` | Apresenta o projeto na vitrine com prévia da interface, finalidade, tecnologias e ações para o estudo de caso e a demonstração. |
+| 8 | `apps/site/frontend/src/features/projects/service-order-case.css` | Estilos do estudo de caso, do fluxo de atendimento, dos detalhes técnicos e do diálogo de imagens. |
 
 ---
 

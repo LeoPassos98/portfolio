@@ -1,8 +1,28 @@
 import { useEffect } from "react";
-import { Link } from "react-router";
 import { PublicLayout } from "../../../components/layout/PublicLayout";
-import { ArrowIcon } from "../../../components/ui/PortfolioUI";
-import { ServiceOrderProjectCard } from "../components/ServiceOrderProjectCard";
+import { Card } from "../../../components/ui/PortfolioUI";
+import { osLoginUrl } from "../../../shared/lib/osLinks";
+import { ProjectCatalogCard } from "../components/ProjectCatalogCard";
+import type { CatalogProject } from "../components/ProjectCatalogCard";
+import { projectScreens } from "../data/serviceOrderProject";
+
+const projects = [
+  {
+    name: "Sistema OS",
+    category: "Aplicação web · Gestão de serviços",
+    summary: "Organize clientes e equipe, atribua responsáveis e acompanhe as ordens de serviço da abertura à conclusão.",
+    preview: projectScreens.orders,
+    technologies: ["React", "TypeScript", "NestJS", "PostgreSQL"],
+    caseStudyPath: "/projetos/sistema-os",
+    demoUrl: osLoginUrl,
+  },
+] satisfies CatalogProject[];
+
+const upcomingMessages = [
+  "O próximo projeto vai aparecer aqui.",
+  "Mais aplicações a caminho.",
+  "Novos estudos de caso em breve.",
+];
 
 export function ProjectsPage() {
   useEffect(() => {
@@ -15,30 +35,32 @@ export function ProjectsPage() {
   }, []);
 
   return (
-    <PublicLayout headerContactHref="/#contato">
-      <article className="projects-page">
+    <PublicLayout className="public-site--projects">
+      <section className="projects-page" aria-labelledby="projects-title">
         <div className="site-container">
-          <Link to="/" className="site-text-link inline-flex items-center gap-2 text-sm">
-            <span className="rotate-180" aria-hidden="true"><ArrowIcon /></span>
-            Voltar ao início
-          </Link>
           <header className="projects-page-heading">
-            <p className="text-primary text-sm font-semibold site-eyebrow uppercase">
-              Projetos
-            </p>
-            <h1 className="text-heading mt-4">Soluções que saíram do papel.</h1>
-            <p className="text-foreground mt-5 text-lg leading-8">
-              Conheça meus projetos e as decisões que orientaram cada solução,
-              do problema inicial à implementação.
+            <h1 id="projects-title">Projetos</h1>
+            <p>
+              Conheça as aplicações que desenvolvi e as decisões por trás de cada uma.
             </p>
           </header>
           <ul className="projects-page-list" aria-label="Projetos do portfólio">
-            <li>
-              <ServiceOrderProjectCard headingLevel="h2" />
-            </li>
+            {projects.map((project) => (
+              <li key={project.caseStudyPath}>
+                <ProjectCatalogCard {...project} />
+              </li>
+            ))}
+            {upcomingMessages.map((message) => (
+              <li key={message}>
+                <Card className="projects-catalog-placeholder">
+                  <h2>Em breve</h2>
+                  <p>{message}</p>
+                </Card>
+              </li>
+            ))}
           </ul>
         </div>
-      </article>
+      </section>
     </PublicLayout>
   );
 }

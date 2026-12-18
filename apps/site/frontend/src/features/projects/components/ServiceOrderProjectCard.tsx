@@ -18,11 +18,7 @@ function ProjectScreenshot() {
   );
 }
 
-export function ServiceOrderProjectCard({ headingLevel = "h3" }: {
-  headingLevel?: "h2" | "h3";
-}) {
-  const Heading = headingLevel;
-
+export function ServiceOrderProjectCard() {
   return (
     <Card className="home-featured-project grid lg:grid-cols-2">
       <div className="flex flex-col p-4 sm:p-6 lg:p-8">
@@ -30,9 +26,9 @@ export function ServiceOrderProjectCard({ headingLevel = "h3" }: {
           Projeto em destaque
         </p>
         <div className="flex flex-1 flex-col justify-center pt-4 sm:pt-5">
-          <Heading className="text-heading">
+          <h3 className="text-heading">
             Sistema de Gestão de Ordens de Serviço
-          </Heading>
+          </h3>
           <div className="mt-4 lg:hidden">
             <ProjectScreenshot />
           </div>

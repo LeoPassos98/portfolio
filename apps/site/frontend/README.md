@@ -4,7 +4,7 @@ Esta aplicação apresenta Leonardo Passos e os estudos de caso dos projetos. Es
 
 Publicado em `https://leonardopassos.com`, o site contém a Home em `/`, o catálogo de projetos em `/projetos/`, o estudo de caso em `/projetos/sistema-os` e encaminha endereços desconhecidos para `/`, substituindo a entrada inválida no histórico. Ele funciona sem autenticação, API, consulta de sessão ou geração DEMO; os acessos ao Sistema OS são links externos.
 
-O catálogo fica em `/projetos/` e é o destino de “Voltar aos projetos” no estudo de caso. A página começa com o Sistema OS e reutiliza `ServiceOrderProjectCard.tsx`, o mesmo card destacado na Home, preservando captura, descrição, tecnologias e URL configurada para testar a aplicação. Os próximos projetos devem ser acrescentados à lista de `ProjectsPage.tsx`.
+O catálogo fica em `/projetos/` e pode ser acessado pelo link “Ver todos os projetos” da Home e pelo caminho da página no estudo de caso. A vitrine usa `ProjectCatalogCard.tsx` para apresentar a finalidade, uma captura da interface, as tecnologias e os caminhos para o estudo de caso e a demonstração, quando disponível. Adicione novos projetos à lista de `ProjectsPage.tsx`. O destaque da Home usa `ServiceOrderProjectCard.tsx`.
 
 ## Organização por funcionalidade
 

@@ -367,6 +367,14 @@ Infraestrutura: Vitest, aplicação NestJS real, Supertest, Prisma/`DatabaseServ
 
 Estas validações não correspondem a arquivos `.spec.ts`; registram evidências operacionais que complementam a cobertura automatizada.
 
+### Vitrine de projetos
+
+Na Home, a inclusão dos controles abaixo do destaque foi conferida no Chrome em sete tamanhos de tela, de 320 × 650 a 1440 × 900. O comparativo preservou a altura da seção e a posição e a altura do card. O botão do catálogo coube na faixa inferior. Com o card “Em breve”, a troca nos dois sentidos foi conferida em desktop e celular. A bolinha ativa acompanhou o card, a respectiva seta ficou desativada em cada extremo e as medidas ficaram iguais antes e depois da troca.
+
+Na conferência antes do commit, o percurso Home → catálogo → estudo de caso foi repetido no Chrome em 1440, 390 e 320 px. A demonstração apontou para o login do Sistema OS, e as seis capturas do estudo carregaram. O zoom e o retorno de foco funcionaram nos três tamanhos. Lint e build do portfólio passaram.
+
+Em 18/12/2026, o card do Sistema OS em `/projetos` foi conferido no Chrome em larguras de 320, 390 e 1440 px, nos temas claro e escuro. A prévia carregou, a grade passou de uma para duas colunas e o layout não apresentou rolagem horizontal. O estudo de caso abriu por teclado e seu link retornou ao catálogo. O link de demonstração apontou para o login local do Sistema OS, e a Home continuou exibindo o card de destaque. Lint e build do portfólio passaram.
+
 ### Marca vetorial do Sistema OS
 
 O símbolo de ordem de serviço é compartilhado com o favicon em `apps/sistema-os/frontend/public/favicon.svg`. Em 18/12/2026, o login local foi conferido no Chrome a 1440, 390 e 320 px. O símbolo renderizou a 48 × 48 px e o link manteve destino ao portfólio, nome acessível e foco. O formulário e o painel DEMO ficaram visíveis sem rolagem horizontal. A conferência usou a tela pública com a API local e não chegou a gerar acesso ou autenticar.
@@ -375,9 +383,9 @@ Lint e build do frontend OS passaram. Permanecem os avisos de dependência de ho
 
 ### Estudo de caso do Sistema OS — conteúdo e capturas reais
 
-Validação em 27/10/2026, sobre `973c35a`, de `apps/site/frontend/src/features/public/pages/ServiceOrderProjectPage.tsx`. A página apresenta contexto autoral simulado, abordagem, quatro desafios com problema e decisão, resultado funcional e acesso à demonstração. O conteúdo segue o [estudo de caso aprovado no Notion](https://app.notion.com/p/4061e6e3a46e8121819bec79b01ba1a9), consultado sem alterações; os problemas e decisões foram extraídos dessa fonte para comparação com a página no navegador. Não foram acrescentados clientes reais, resultados comerciais ou métricas de negócio.
+Em 18/12/2026, a nova apresentação em `apps/site/frontend/src/features/projects/pages/ServiceOrderProjectPage.tsx` foi conferida no Chrome em desktop e celular, nos dois temas. Foram verificadas a abertura do diálogo por Enter, a ampliação sem rolagem horizontal da página, o fechamento por Escape e o retorno do foco. O login do Sistema OS recebeu uma nova captura em 1440 × 900, feita antes de gerar acesso ou preencher credenciais. As cinco capturas internas continuam provenientes da DEMO real com dados fictícios de outubro. As imagens mostram, respectivamente, ordens na abertura, clientes e painel no fluxo, e clientes no celular, login e histórico nas decisões.
 
-As seis capturas aparecem uma única vez: clientes mobile em Experiência do usuário; login em Demonstração segura; detalhe em Histórico e integridade; dashboard, ordens e clientes desktop no Resultado. Segurança e controle de acesso descreve sessões PostgreSQL, CSRF e autorização no backend sem atribuir a uma imagem a comprovação desses controles. Cada card oferece indicação visível de ampliação, legenda, texto alternativo e abertura do original em nova aba; preserva dimensões explícitas, carregamento adiado e decodificação assíncrona.
+Em 27/10/2026, sobre `973c35a`, a versão inicial foi comparada ao [estudo de caso aprovado no Notion](https://app.notion.com/p/4061e6e3a46e8121819bec79b01ba1a9). A referência foi consultada sem alterações. Os exemplos preservaram o cenário simulado e não atribuíram a imagens a comprovação dos controles de segurança.
 
 Após revisão visual do usuário, o exemplo do Desafio 01 passou a explicar a busca, o filtro e os cartões de clientes no celular; o exemplo de autenticação foi movido para o Desafio 03, junto da captura do login. O Desafio 02 oferece referências públicas verificadas a `apps/sistema-os/backend/src/auth/session/session-store.service.ts`, `apps/sistema-os/backend/src/auth/guards/csrf.guard.ts` e `apps/sistema-os/backend/src/auth/guards/role.guard.ts`. O CTA final usa a mesma variante primária do CTA inicial. Rodapé compartilhado, apresentação e Sobre da Home adotam Desenvolvedor de Software, sem redesenho.
 
@@ -396,7 +404,7 @@ Assets em `apps/site/frontend/src/assets/projects/sistema-os/`:
 | `clientes-desktop.webp` | 1440 × 900 | Seis clientes fictícios ativos com busca, contatos e acesso ao cadastro. |
 | `clientes-mobile.webp` | 390 × 844 | A mesma consulta de clientes em cartões adaptados ao celular. |
 
-Os seis WebP somam **147.872 bytes**, contra 432.638 bytes dos PNG originais: redução aproximada de 66%, sem perda. ImageMagick removeu metadados e comparou os pixels de cada conversão, com zero diferenças. Não houve montagem, reconstrução de telas ou corte das imagens na galeria. Todas as capturas originais e suas apresentações na página foram revisadas visualmente.
+Na captura inicial, os seis WebP somaram **147.872 bytes**, contra 432.638 bytes dos PNG originais, uma redução aproximada de 66%, sem perda. O ImageMagick comparou os pixels de cada conversão e não encontrou diferenças. A prévia atual recorta a barra lateral de rolagem nas imagens de ordens, clientes e painel. O arquivo original fica acessível no diálogo.
 
 Lint, build e diff-check do site aprovados. A integração inicial passou por **64 verificações de navegador** em Chrome headless via CDP: preview de produção em 1440/390/320/768 px nos dois temas, com conferência adicional do conteúdo em desenvolvimento. Foram comprovados fidelidade à fonte aprovada, associação das seis imagens sem duplicação, carregamento sem overflow ou distorção, corpo de pelo menos 16 px e legendas de pelo menos 14 px, ampliação por Enter em nova aba, foco de 3 px e menu mobile por teclado com Escape e retorno de foco.
 
